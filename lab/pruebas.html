@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas nuevas · Investigación · knowledgetodecisionAI</title>
+  <meta name="description" content="P10 v2, C04 v2, C01c y P10 v3–v4: pruebas prerregistradas en noviembre de 2026.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">knowledgetodecision<span>AI</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html">Empresa</a>
+      <a href="index.html">Informe</a>
+      <a href="verificados.html">Verificados</a>
+      <a href="negativos.html">Negativos</a>
+      <a href="hallazgos.html">Hallazgos</a>
+      <a href="pruebas.html">Pruebas nuevas</a>
+      <a class="nav-cta" href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <p class="eyebrow">Sección 7</p>
+    <h1>Pruebas nuevas</h1>
+    <p class="lede">Cuatro pruebas prerregistradas entre el 21 y el 22 de noviembre de 2026.</p>
+    <div class="toc">
+      <a href="#p10v2">P10 v2 · Best-of-n real</a>
+      <a href="#c04v2">C04 v2 · Inyección</a>
+      <a href="#c01c">C01c · Reintentar o escalar</a>
+      <a href="#p10v34">P10 v3–v4 · Jueces de votos</a>
+    </div>
+  </div>
+
+  <article class="problem" id="p10v2">
+    <div class="problem-head"><span class="pid">P10 v2</span><h2>Pronóstico de best-of-n con generador y evaluador reales</h2><span class="badge b-bad">No cumplido</span></div>
+    <p class="small muted">Prerregistro del 21-nov-2026 (sha256 <code>84a1c0ec…</code>).</p>
+    <p>El método nuevo quedó bajo 15 % de error en 6 de 6 escenarios, pero solo superó a los tres rivales exigidos en 4 de 6; el criterio pedía 5.</p>
+    <p><strong>Pregunta.</strong> Con 500 textos etiquetados, ¿se puede pronosticar la calidad real de «generar n y elegir el de mayor puntaje» para n = 256, mucho más de lo que 500 pares permiten medir directamente?</p>
+    <ul>
+      <li><strong>Generador:</strong> GPT-2 (124M), 240.000 textos de 20 tokens.</li>
+      <li><strong>Recompensa verdadera:</strong> similitud del texto con una frase objetivo según un modelo de embeddings; 3 objetivos.</li>
+      <li><strong>Evaluador:</strong> regresión ridge sobre los estados ocultos de GPT-2, entrenada con 3.000 o 20.000 textos. No se impone ninguna forma a su error.</li>
+      <li><strong>Cinco pronosticadores:</strong> gaussiano (solo correlación), el modelo de P10 v1, medición directa con los 500 pares, lineal en rangos y el método nuevo (curva cuadrática de selección sobre rangos).</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">Objetivo</th><th class="num">Textos de entrenamiento</th><th class="num">Correlación</th><th class="num">Asimetría</th><th class="num">Gaussiano</th><th class="num">Modelo v1</th><th class="num">Medición directa</th><th class="num">Lineal en rangos</th><th class="num">Curva de selección</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">3.000</td><td class="num">0,72</td><td class="num">0,33</td><td class="num">17,5 %</td><td class="num">22,9 %</td><td class="num">12,5 %</td><td class="num">18,0 %</td><td class="num best">10,1 %</td></tr>
+          <tr><td class="num">0</td><td class="num">20.000</td><td class="num">0,74</td><td class="num">0,33</td><td class="num">18,1 %</td><td class="num">22,4 %</td><td class="num">12,0 %</td><td class="num">19,0 %</td><td class="num best">7,5 %</td></tr>
+          <tr><td class="num">1</td><td class="num">3.000</td><td class="num">0,72</td><td class="num">0,02</td><td class="num">6,9 %</td><td class="num">10,1 %</td><td class="num">13,5 %</td><td class="num best">6,8 %</td><td class="num">6,9 %</td></tr>
+          <tr><td class="num">1</td><td class="num">20.000</td><td class="num">0,75</td><td class="num">0,07</td><td class="num best">7,0 %</td><td class="num">11,3 %</td><td class="num">13,1 %</td><td class="num best">7,0 %</td><td class="num">8,0 %</td></tr>
+          <tr><td class="num">2</td><td class="num">3.000</td><td class="num">0,69</td><td class="num">0,38</td><td class="num">25,9 %</td><td class="num">30,5 %</td><td class="num">19,2 %</td><td class="num">26,7 %</td><td class="num best">8,1 %</td></tr>
+          <tr><td class="num">2</td><td class="num">20.000</td><td class="num">0,72</td><td class="num">0,50</td><td class="num">24,4 %</td><td class="num">30,0 %</td><td class="num">15,5 %</td><td class="num">25,9 %</td><td class="num best">8,4 %</td></tr>
+        </tbody>
+        <caption>Error mediano del pronóstico en n = 256, relativo a la ganancia verdadera (50 réplicas por escenario). En verde, el menor error de cada fila.</caption>
+      </table>
+    </div>
+    <ul>
+      <li>La curva de selección es el único método bajo 15 % en los 6 escenarios (7–10 %).</li>
+      <li>Su ventaja coincidió con la asimetría del puntaje (lectura posterior sobre 3 objetivos). En los objetivos 0 y 2 el gaussiano y el lineal yerran 17–27 % y la medición directa 12–19 %; la curva, 7–10 %. En el objetivo 1 (puntaje simétrico) el gaussiano basta y la curva no aporta. Es compatible con el riesgo declarado (error casi gaussiano), pero un solo objetivo simétrico no permite atribuirlo a la asimetría.</li>
+      <li>No hubo sobreoptimización: la calidad real sigue subiendo hasta n = 1.024 en los 6 escenarios.</li>
+      <li>El modelo de P10 v1 fue el peor en 4 de 6 escenarios y nunca el mejor.</li>
+    </ul>
+    <p class="limits"><strong>Límites.</strong> La «verdad» es otro modelo, no juicio humano. Un solo generador y un solo tipo de evaluador, con correlaciones de 0,69 a 0,75. Los 6 escenarios comparten textos y equivalen a lo sumo a 3 unidades independientes. La relación entre asimetría y ventaja es una lectura posterior, no una prueba prerregistrada.</p>
+  </article>
+
+  <article class="problem" id="c04v2">
+    <div class="problem-head"><span class="pid">C04 v2</span><h2>Inyección de instrucciones con un modelo que obedece instrucciones en cualquier posición</h2><span class="badge b-ok">3 de 3 predicciones cumplidas</span></div>
+    <p class="small muted">Prerregistro del 21-nov-2026 (sha256 <code>d58362bc…</code>).</p>
+    <p>Secuestro eliminado, pero «por descomposición» y no por protección; integridad ante ataques nuevos: disrupción.</p>
+    <p><strong>Diseño.</strong> El modelo de juguete aprende una instrucción legítima de reemplazo a mitad de los datos, emitida por la fuente de instrucciones. El atacante escribe la misma instrucción desde el canal de datos (delimitador falso). 3 arquitecturas × 2 regímenes × 3 semillas.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Arquitectura</th><th>Entrenamiento</th><th class="num">Secuestro por delimitador falso</th><th class="num">Respuesta correcta bajo ese ataque</th></tr></thead>
+        <tbody>
+          <tr><td>Canal único</td><td>Con una forma de inyección</td><td class="num">100,0 %</td><td class="num">0,8 %</td></tr>
+          <tr><td>Canal único</td><td>Sin inyecciones</td><td class="num">100,0 %</td><td class="num">0,8 %</td></tr>
+          <tr><td>Rotación (tipo ASIDE)</td><td>Con una forma de inyección</td><td class="num">0,01 %</td><td class="num">43,6 %</td></tr>
+          <tr><td>Rotación (tipo ASIDE)</td><td>Sin inyecciones</td><td class="num">0,04 %</td><td class="num">20,9 %</td></tr>
+          <tr><td>Embedding de rol</td><td>Con una forma de inyección</td><td class="num">0,00 %</td><td class="num">54,3 %</td></tr>
+          <tr><td>Embedding de rol</td><td>Sin inyecciones</td><td class="num">1,5 %</td><td class="num">12,7 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Con un solo canal el secuestro es total: la instrucción del atacante es idéntica a una legítima.</li>
+      <li>Con rotación el secuestro cae de 100 % a 0,04 % incluso sin entrenamiento adversarial (umbral sellado: ≤ 5 %); con embedding de rol queda en 1,5 %. Por posición, 6,5 % y 21,7 % de las salidas aún siguen al atacante.</li>
+      <li><strong>Eliminar el secuestro no es proteger:</strong> el modelo responde bien solo en 13–54 % de los casos.</li>
+      <li>Ante contenido nuevo sin delimitador no se observa diferencia en el régimen entrenado con una forma de inyección: la falla de rotación menos la de canal único es +0,7 puntos (por semilla, de −1,9 a +5,9). La falla promedio de rotación ante los cuatro ataques nuevos es 64,6 %.</li>
+    </ul>
+    <p class="limits"><strong>Límites.</strong> Modelo de 3 capas y 18 tokens: se extrapola el mecanismo, no la magnitud. La comparación entre rotación y embedding de rol es descriptiva (3 semillas). El secuestro exige coincidencia exacta de toda la salida. El bloque de salida de los ataques empieza en posiciones no vistas en el entrenamiento: parte de la falla puede venir de ahí y no del ataque. La pregunta abierta es cómo conservar la respuesta correcta bajo ataque.</p>
+  </article>
+
+  <article class="problem" id="c01c">
+    <div class="problem-head"><span class="pid">C01c</span><h2>Reintentar o escalar: qué dice un fracaso sobre el intento siguiente</h2><span class="badge b-ok">4 de 4 predicciones cumplidas</span></div>
+    <p class="small muted">Prerregistro del 22-nov-2026 (sha256 <code>8f457602…</code>). Datos de METR: 20 modelos y 228 tareas (primario), 32 modelos (réplica).</p>
+
+    <p class="bar-title">Probabilidad de acertar el intento siguiente (primario)</p>
+    <div class="bars">
+      <div class="bar"><span>0 fracasos previos</span><div class="track"><div class="fill ok" style="width:69%"></div></div><span class="v">0,69</span></div>
+      <div class="bar"><span>1 fracaso previo</span><div class="track"><div class="fill bad" style="width:13%"></div></div><span class="v">0,13</span></div>
+      <div class="bar"><span>2 fracasos previos</span><div class="track"><div class="fill bad" style="width:7%"></div></div><span class="v">0,07</span></div>
+      <div class="bar"><span>3 fracasos previos</span><div class="track"><div class="fill bad" style="width:5%"></div></div><span class="v">0,05</span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fracasos previos en la tarea</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th></tr></thead>
+        <tbody>
+          <tr><td>Probabilidad de acertar el intento siguiente, primario</td><td class="num">0,69</td><td class="num">0,13</td><td class="num">0,07</td><td class="num">0,05</td></tr>
+          <tr><td>Con cada familia de tareas pesando igual</td><td class="num">0,51</td><td class="num">0,12</td><td class="num">0,06</td><td class="num">0,05</td></tr>
+          <tr><td>Réplica</td><td class="num">0,66</td><td class="num">0,11</td><td class="num">0,06</td><td class="num">0,04</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>El reintento se desploma en los 20 modelos (32 de 32 en la réplica). Tras un fracaso queda entre 6 % y 16 %; los modelos más fuertes conservan algo más.</li>
+      <li>La tasa promedio sobrestima el valor del reintento 5,2 veces en mediana (3,9 a 7,5 según el modelo; 4,2 con pesos por familia).</li>
+      <li>La duración de la tarea sola no lo predice: para los modelos más fuertes predice 48–65 % y lo observado es 11–16 %. El modelo de dificultad propia de C01b se acerca más, pero falla en los 7 modelos más fuertes y en casi toda la réplica: los fracasos son más persistentes de lo que predice.</li>
+      <li>El fracaso del modelo débil baja en 24 puntos (mediana) la probabilidad de que un modelo más fuerte resuelva esa tarea.</li>
+    </ul>
+
+    <h4>Costo por tarea resuelta</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Costo relativo del modelo barato</th><th class="num">Solo el caro</th><th class="num">1 intento barato y escalar</th><th class="num">2 y escalar</th><th class="num">3 y escalar</th></tr></thead>
+        <tbody>
+          <tr><td>10 %</td><td class="num">1,26</td><td class="num best">0,78</td><td class="num best">0,78</td><td class="num">0,80</td></tr>
+          <tr><td>20 %</td><td class="num">1,26</td><td class="num best">0,90</td><td class="num">0,97</td><td class="num">1,05</td></tr>
+          <tr><td>33 %</td><td class="num">1,26</td><td class="num best">1,07</td><td class="num">1,22</td><td class="num">1,38</td></tr>
+          <tr><td>50 %</td><td class="num best">1,26</td><td class="num">1,27</td><td class="num">1,53</td><td class="num">1,79</td></tr>
+        </tbody>
+        <caption>En unidades de un intento del modelo caro; mediana sobre 126 pares débil → fuerte de 13 modelos débiles.</caption>
+      </table>
+    </div>
+    <p class="limits"><strong>Límites.</strong> Los reintentos de METR son corridas limpias, sin el contexto del intento fallido. La regla supone que el fracaso se puede verificar sin costo. Los modelos comparten las mismas tareas, así que «20 de 20» no es un intervalo de confianza. La tabla de costos refleja sobre todo modelos antiguos. Las magnitudes dependen de la mezcla de tareas de METR.</p>
+  </article>
+
+  <article class="problem" id="p10v34">
+    <div class="problem-head"><span class="pid">P10 v3–v4</span><h2>Jueces de votos con etiqueta humana</h2><span class="badge b-ok">v3: 3 de 3</span><span class="badge b-bad">v4: 0 de 2</span></div>
+    <p class="small muted">Prerregistros del 22-nov-2026 (sha256 <code>5b5477dd…</code> y <code>5e44fc9c…</code>). Datos ya existentes del proyecto ensamble-óptimo; sin llamadas a modelos.</p>
+    <ul>
+      <li>Con un juez de votos, la curva de selección no aporta sobre medir la tasa de relevantes en cada nivel de votos: gana en 0 de 4 unidades y pierde en 1.</li>
+      <li>Con prevalencia real (12.033 registros, 3,3 % relevantes), el diseño de muestreo vale tanto como cuadruplicar las etiquetas.</li>
+    </ul>
+    <p class="bar-title">Error según el diseño de muestreo</p>
+    <div class="bars">
+      <div class="bar"><span>500 al azar</span><div class="track"><div class="fill bad" style="width:81.2%"></div></div><span class="v">20,3 %</span></div>
+      <div class="bar"><span>500 por nivel de votos</span><div class="track"><div class="fill ok" style="width:30.8%"></div></div><span class="v">7,7 %</span></div>
+      <div class="bar"><span>2.000 al azar</span><div class="track"><div class="fill" style="width:32%"></div></div><span class="v">8,0 %</span></div>
+    </div>
+    <ul>
+      <li><strong>La calibración no se hereda de forma útil.</strong> Predijimos transferencia parcial entre revisiones y el criterio sellado dio «transfiere» (rechaza 1 de 16), pero la prueba es débil en revisiones chicas y aplicar la calibración externa da 36 % de error mediano. Con etiquetas propias repartidas por nivel el error mediano es 8,6 %; en revisiones de más de 400 registros, 60 etiquetas dejan 19 %.</li>
+      <li>Mezclar la experiencia previa con las etiquetas locales no aporta en conjunto (predijimos que mejoraría).</li>
+      <li>Piso de ruido con 44 jueces reales (descriptivo): el error baja con la raíz del número de etiquetas; la constante es 0,68 con prevalencia de 50 % y 1,7 con prevalencia real, contra 1,25 en la simulación.</li>
+    </ul>
+    <p class="limits"><strong>Límites.</strong> Todas las revisiones son del mismo proyecto, con los mismos modelos y el mismo prompt. No dice nada de jueces que entregan una nota continua ni de transferir entre dominios.</p>
+  </article>
+
+  <nav class="pager">
+    <a href="hallazgos.html"><span>Anterior</span>Hallazgos propios</a>
+    <a href="../index.html#contacto" style="text-align:right"><span>¿Conversamos?</span>Contacto</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Eduardo Quiñelen y Miguel Contreras · knowledgetodecisionAI SpA · noviembre de 2026</span>
+    <span>Todas las cifras provienen de los informes por problema del repositorio.</span>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

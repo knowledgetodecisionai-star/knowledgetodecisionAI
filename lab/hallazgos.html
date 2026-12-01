@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hallazgos propios · Investigación · knowledgetodecisionAI</title>
+  <meta name="description" content="Diez hallazgos propios, separados de lo que confirmamos de otros.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">knowledgetodecision<span>AI</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html">Empresa</a>
+      <a href="index.html">Informe</a>
+      <a href="verificados.html">Verificados</a>
+      <a href="negativos.html">Negativos</a>
+      <a href="hallazgos.html">Hallazgos</a>
+      <a href="pruebas.html">Pruebas nuevas</a>
+      <a class="nav-cta" href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <p class="eyebrow">Sección 5</p>
+    <h1>Diez hallazgos propios</h1>
+    <p class="lede">Lo que encontramos nosotros, separado de lo que confirmamos de otros.</p>
+    <p class="small muted">La búsqueda de trabajo previo se hizo a fondo solo para los tres primeros. Para el 4 y el 7 apareció después un antecedente cercano que hay que citar (Khalaf et al., 2025, sobre el n óptimo de best-of-n con juez imperfecto); esas citas no están verificadas una por una.</p>
+  </div>
+
+  <section style="padding-top:8px">
+    <div class="finding"><span class="n">1</span><div><p>Umbral del primer par antipodal: 0,681 con 1 dimensión y 0,619 con 2 o más, con derivación exacta para 1 y 2 dimensiones.</p><p class="src">P08; 15 de 16 corridas</p></div></div>
+    <div class="finding"><span class="n">2</span><div><p>La fase previa a los pares no es el triángulo cuando hay 3 o más dimensiones: 5 conceptos en 3 dimensiones, 7 en 4.</p><p class="src">P08 v8</p></div></div>
+    <div class="finding"><span class="n">3</span><div><p>El criterio «norma &gt; 0,5» falla con datos densos.</p><p class="src">P08</p></div></div>
+    <div class="finding"><span class="n">4</span><div><p>Pronóstico del punto de sobreoptimización con 500 ejemplos. Que la cola pesada produce el máximo ya estaba publicado; lo nuestro es el procedimiento de calibración y pronóstico.</p><p class="src">P10, simulación. No se confirmó con modelos reales: allí no hubo máximo.</p></div></div>
+    <div class="finding"><span class="n">5</span><div><p>Piso de ruido de ese pronóstico (simulación): con un evaluador de correlación menor que 0,40, 500 etiquetas no permiten llegar a 15 % de error aunque el modelo sea el correcto (pisos simulados: 0,27 / 0,19 / 0,14 / 0,12 / 0,08 para correlación 0,2 / 0,3 / 0,4 / 0,5 / 0,7).</p><p class="src">Simulación de la revisión de P10 v2. Con 44 jueces reales (P10 v4, descriptivo) se sostiene que el error baja con la raíz del número de etiquetas; no hay una constante única ni una ley simple en la correlación.</p></div></div>
+    <div class="finding"><span class="n">6</span><div><p>En agentes, el riesgo que parece crecer menos que la longitud es un efecto de mezcla. El efecto es conocido en estadística; mostrarlo en los datos de METR es nuestro.</p><p class="src">C01, datos reales</p></div></div>
+    <div class="finding"><span class="n">7</span><div><p>Curva de selección sobre rangos: con 500 etiquetas pronostica la calidad real de elegir el mejor de 256 con 7–10 % de error en los 6 escenarios. Superó a los métodos simples en los 2 objetivos de puntaje asimétrico y no en el de puntaje simétrico (lectura posterior sobre 3 objetivos, sin confirmar).</p><p class="src">P10 v2, GPT-2 y evaluador aprendido; veredicto sellado «no cumplido»</p></div></div>
+    <div class="finding"><span class="n">8</span><div><p>La rotación del canal de datos baja el secuestro por instrucción falsa de 100 % a 0,04 % sin ejemplos de ataque, pero no conserva la respuesta correcta (21–44 % correctas): el resultado pasa de toma de control a una falla sin obediencia al atacante. Parte de esa falla puede deberse a posiciones de salida no vistas en el entrenamiento, no al ataque. Que la separación de canales reduce el secuestro ya estaba publicado (ASIDE); lo nuestro es separar «no obedece» de «responde bien».</p><p class="src">C04 v2, modelo de juguete</p></div></div>
+    <div class="finding"><span class="n">9</span><div><p>Tras un fracaso verificable, el reintento limpio de un agente vale mucho menos que su tasa promedio: la probabilidad de acertar el intento siguiente cae de 69 % a 13 % (mediana de 20 modelos; bajo 20 % en todos). La duración de la tarea sola no lo predice. Regla: un intento con el modelo barato y, si falla, escalar; reintentar solo si el intento barato cuesta menos de cerca del 13 % del caro. Las reglas publicadas que encontramos son empíricas o aprendidas; la búsqueda fue de una ronda.</p><p class="src">C01c, datos reales de METR con réplica; 4 de 4 predicciones selladas cumplidas</p></div></div>
+    <div class="finding"><span class="n">10</span><div><p>Validar un juez de votos: medir por nivel y etiquetar por estratos; la calibración no se hereda de forma útil. Con prevalencia real de 3,3 %, 500 etiquetas repartidas por nivel de votos rinden como 2.000 al azar. Aplicar a una revisión nueva la calibración de otras 16 da 36 % de error mediano. El método de muestreo estratificado con juez automático ya estaba publicado (Fisch et al., 2024); lo nuestro es la medición en datos de cribado reales.</p><p class="src">P10 v3 y v4, votos de modelos con etiqueta humana; uso interno, no novedad metodológica</p></div></div>
+  </section>
+
+  <section>
+    <h2>Lo que no es descubrimiento nuestro</h2>
+    <ul>
+      <li>Que la diagonal de EWC predice mal (lo cuantificamos).</li>
+      <li>Que las unidades muertas predicen la pérdida de plasticidad (lo comparamos).</li>
+      <li>La no-reproducción de los exponentes del grokking.</li>
+      <li>El problema de la selección ruidosa (lo detectamos en nuestra propia medición).</li>
+      <li>El método de prerregistro (lo aplicamos).</li>
+    </ul>
+  </section>
+
+  <nav class="pager">
+    <a href="negativos.html"><span>Anterior</span>Negativos</a>
+    <a href="pruebas.html" style="text-align:right"><span>Siguiente</span>Pruebas nuevas</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Eduardo Quiñelen y Miguel Contreras · knowledgetodecisionAI SpA · noviembre de 2026</span>
+    <span>Todas las cifras provienen de los informes por problema del repositorio.</span>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cumplido débil y resultados negativos · Investigación · knowledgetodecisionAI</title>
+  <meta name="description" content="Los resultados que no se sostuvieron, informados con el mismo detalle que los aciertos.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">knowledgetodecision<span>AI</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html">Empresa</a>
+      <a href="index.html">Informe</a>
+      <a href="verificados.html">Verificados</a>
+      <a href="negativos.html">Negativos</a>
+      <a href="hallazgos.html">Hallazgos</a>
+      <a href="pruebas.html">Pruebas nuevas</a>
+      <a class="nav-cta" href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <p class="eyebrow">Sección 4</p>
+    <h1>Cumplido débil y resultados negativos</h1>
+    <p class="lede">Los fracasos se informan igual que los aciertos. Uno cumplió solo en empates, seis no se sostuvieron o quedaron indeterminados y cinco se cerraron sin experimento.</p>
+    <div class="toc">
+      <a href="#p05">P05 · Optimizador</a>
+      <a href="#p02">P02 · Escala log n</a>
+      <a href="#p04">P04 · Plasticidad</a>
+      <a href="#p07">P07 · Grokking</a>
+      <a href="#p09">P09 · Ley α ≈ 4/d</a>
+      <a href="#c02">C02 · Caché KV</a>
+      <a href="#c04">C04 · Inyección</a>
+      <a href="#cerrados">Cerrados</a>
+    </div>
+  </div>
+
+  <article class="problem" id="p05">
+    <div class="problem-head"><span class="pid">P05</span><h2>Qué geometría debe usar el optimizador en cada capa</h2><span class="badge b-weak">Cumplido débil</span></div>
+    <p>Una medición de un paso al inicio predijo la geometría ganadora en 4 de 5 grupos de capas (v1) y en 3 de 4 casos de embedding y cabeza (v2). Pero la regla ya conocida («norma espectral en las matrices ocultas») también saca 4 de 5, y los 4 casos de v2 son empates dentro del ruido.</p>
+    <p>El criterio formal se cumple; no hay evidencia de que el predictor aporte sobre lo conocido. Lo que sí queda: en las capas ocultas la norma espectral gana por hasta 0,14 nats sobre SGD; en embedding y cabeza, con vocabulario de caracteres, la norma casi no importa.</p>
+  </article>
+
+  <article class="problem" id="p02">
+    <div class="problem-head"><span class="pid">P02</span><h2>Escalar los logits con log n para generalizar a secuencias más largas</h2><span class="badge b-bad">Fracaso</span></div>
+    <p>Transformer de 2 capas entrenado con longitudes ≤ 64 y probado a 256. En copia, la única tarea que el modelo aprendió bien, la escala log n baja el error de 81 % a 79 %: no resuelve la extrapolación.</p>
+    <p>Dyck y paridad no pasaron la puerta de informatividad (error ≤ 5 % dentro de la longitud de entrenamiento) ni con 30.000 pasos (v2): paridad quedó en azar y Dyck aprendió de forma irregular (error 0,13). No sirven para juzgar la hipótesis. Haría falta otro modelo o formato, no más pasos.</p>
+  </article>
+
+  <article class="problem" id="p04">
+    <div class="problem-head"><span class="pid">P04</span><h2>Qué predice la pérdida de plasticidad</h2><span class="badge b-bad">Fracaso de la hipótesis</span></div>
+    <p>En una corriente de 50 tareas de memorización, la velocidad de aprendizaje cae al 26 % de la inicial. La hipótesis era que el rango efectivo de la curvatura lo predice mejor que las unidades muertas o la norma de los pesos. No fue así:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Predictor</th><th class="num">Correlación de Spearman con la velocidad</th></tr></thead>
+        <tbody>
+          <tr><td>Rango efectivo de la Fisher</td><td class="num">+0,48</td></tr>
+          <tr><td>Fracción de unidades muertas</td><td class="num best">−0,90</td></tr>
+          <tr><td>Norma de los pesos</td><td class="num">−0,89</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Apoya las intervenciones ya publicadas (reinicialización continua de Dohare et al., regularizar la norma). Un solo tipo de red (MLP ReLU) y un solo optimizador.</p>
+  </article>
+
+  <article class="problem" id="p07">
+    <div class="problem-head"><span class="pid">P07</span><h2>Cómo escala el retraso del grokking</h2><span class="badge b-bad">Ninguna / indeterminado</span></div>
+    <p>Retraso ∝ η<sup>a</sup> · λ<sup>b</sup> en aritmética modular, 18 corridas. Medido: a = −1,27 (IC 95 % −1,47 a −1,06) y b = −1,12 (IC −1,32 a −0,92).</p>
+    <p>Los exponentes empíricos publicados (−0,50 y −0,64) quedan rechazados; la teoría (−1, −1) queda cerca, compatible en λ y algo corta en η. Una tarea, un modelo, 2 semillas por punto.</p>
+  </article>
+
+  <article class="problem" id="p09">
+    <div class="problem-head"><span class="pid">P09</span><h2>Réplica de la ley α ≈ 4/d</h2><span class="badge b-bad">No cumplido</span></div>
+    <p>El exponente de escalamiento α baja con la dimensión intrínseca d, como predice la teoría, pero α·d varía entre 3,1 y 7,3 en vez de quedarse cerca de 4 (0 de 4 casos en el intervalo). La relación no debe usarse como herramienta cuantitativa sin calibrarla.</p>
+  </article>
+
+  <article class="problem" id="c02">
+    <div class="problem-head"><span class="pid">C02</span><h2>¿El espectro de la caché KV predice el daño de comprimirla?</h2><span class="badge b-bad">No cumplido / fracaso</span></div>
+    <p>En GPT-2 el predictor ordena aproximadamente (Spearman 0,71; el umbral era 0,9), y la asignación «óptima» de memoria por capa no le gana a la uniforme (razón 0,96 y 1,63). El daño es superaditivo entre capas y tiene forma de umbral.</p>
+    <div class="callout"><p><strong>Dato práctico.</strong> Comprimir la caché a ¾ de su tamaño casi no cuesta calidad (ΔlogPPL 0,02); a la mitad o menos ya cuesta (0,42 o más).</p></div>
+  </article>
+
+  <article class="problem" id="c04">
+    <div class="problem-head"><span class="pid">C04</span><h2>¿Separar canales protege contra la inyección de instrucciones?</h2><span class="badge b-bad">No cumplido (v1)</span></div>
+    <p>En un Transformer de juguete, la separación de canales no reduce la falla ante ataques nunca vistos (76–77 % en las tres arquitecturas), y el entrenamiento adversarial solo protege contra el ataque visto.</p>
+    <p>Pero el modelo de base casi nunca obedecía al atacante (secuestro ≈ 0,03 %): fallaba sin obedecer. No reproduce el mecanismo de los modelos reales, así que la pregunta comercial quedó sin responder. Además, parte de esa falla puede deberse a entradas de prueba más largas que las entrenadas.</p>
+    <p>La versión 2, con un modelo que sí sigue instrucciones en cualquier posición, está en <a href="pruebas.html#c04v2">Pruebas nuevas</a>.</p>
+  </article>
+
+  <article class="problem" id="cerrados">
+    <div class="problem-head"><h2>Cerrados sin experimento</h2><span class="badge b-off">5</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Problema</th><th>Motivo</th></tr></thead>
+        <tbody>
+          <tr><td class="id">P01</td><td>Costo cuadrático de la atención</td><td>Se trabaja en un proyecto aparte.</td></tr>
+          <tr><td class="id">P06</td><td>Alucinación y abstención calibrada</td><td>Bloqueado por falta de datos.</td></tr>
+          <tr><td class="id">C03</td><td>Cuándo derivar al modelo caro</td><td>Enlazado al proyecto ensamble-óptimo, cuyos votos reutilizaría.</td></tr>
+          <tr><td class="id">P11</td><td>Generalización composicional</td><td>Sin experimento por baja ventaja propia.</td></tr>
+          <tr><td class="id">C05</td><td>Cuántas muestras pagar en best-of-n</td><td>Sin experimento por probable trabajo previo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <nav class="pager">
+    <a href="verificados.html"><span>Anterior</span>Verificados</a>
+    <a href="hallazgos.html" style="text-align:right"><span>Siguiente</span>Hallazgos propios</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Eduardo Quiñelen y Miguel Contreras · knowledgetodecisionAI SpA · noviembre de 2026</span>
+    <span>Todas las cifras provienen de los informes por problema del repositorio.</span>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>

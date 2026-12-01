@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los cuatro resultados verificados · Investigación · knowledgetodecisionAI</title>
+  <meta name="description" content="Superposición, olvido catastrófico, best-of-n y fiabilidad de agentes: los cuatro resultados verificados con predicciones selladas.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">knowledgetodecision<span>AI</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html">Empresa</a>
+      <a href="index.html">Informe</a>
+      <a href="verificados.html">Verificados</a>
+      <a href="negativos.html">Negativos</a>
+      <a href="hallazgos.html">Hallazgos</a>
+      <a href="pruebas.html">Pruebas nuevas</a>
+      <a class="nav-cta" href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <p class="eyebrow">Sección 3</p>
+    <h1>Los cuatro resultados verificados</h1>
+    <p class="lede">Salió lo que se predijo antes de correr. Son modelos chicos, simulaciones o un conjunto de datos público: verificado no equivale a resuelto.</p>
+    <div class="toc">
+      <a href="#p08">P08 · Superposición</a>
+      <a href="#p03">P03 · Olvido catastrófico</a>
+      <a href="#p10">P10 · Best-of-n</a>
+      <a href="#c01">C01 · Fiabilidad de agentes</a>
+    </div>
+  </div>
+
+  <article class="problem" id="p08">
+    <div class="problem-head">
+      <span class="pid">P08</span>
+      <h2>Superposición: a qué densidad aparece el primer par antipodal</h2>
+      <span class="badge b-ok">Verificado</span>
+    </div>
+    <p><strong>Problema.</strong> Una red con m dimensiones guarda n &gt; m conceptos «encimándolos». En el modelo de juguete de Elhage et al. (2022), x̂ = ReLU(WᵀWx + b), preguntamos a qué densidad p de los datos aparece el primer par de conceptos en direcciones opuestas (normas &gt; 0,5 y coseno &lt; −0,9).</p>
+
+    <h4>Resultado con magnitudes uniformes</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dimensiones</th><th>Teoría</th><th class="num">Punto de grilla</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>m = 1</td><td>El óptimo es antipodal asimétrico desde p ≈ 0,95. La norma menor cruza 0,5 en p ≈ 0,713; el salto a la solución simétrica ocurre en p ≈ 0,7065.</td><td class="num">0,681</td><td>4 de 4 casos</td></tr>
+          <tr><td>m = 2</td><td>El triángulo (3 conceptos a 120°, el cuarto descartado) pierde menos que dos pares para p &gt; 0,6445.</td><td class="num">0,619</td><td>(4,2) en v4 y v8</td></tr>
+          <tr><td>m ≥ 3</td><td>Sin derivación. La fase sin pares no es el triángulo: 5 conceptos en 3 dimensiones, 7 en 4.</td><td class="num">0,619 (observado)</td><td>v3, v5 y v8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>De 16 corridas con magnitudes uniformes (14 tamaños distintos, m de 1 a 30), en 15 el umbral cae en el punto predicho; en una, (60,30) con 3 semillas, cae un paso más arriba. Diez de esas corridas son anteriores a la teoría.</p>
+
+    <h4>Las seis pruebas selladas</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Prueba</th><th>Qué predecía</th><th>Veredicto</th></tr></thead>
+        <tbody>
+          <tr><td class="id">v3</td><td>Umbral en la banda [0,58; 0,72] para 6 tamaños</td><td><span class="badge b-ok">Cumplido 6/6</span></td></tr>
+          <tr><td class="id">v4</td><td>Con 20 semillas, 4 tamaños se mueven a 0,681</td><td><span class="badge b-bad">Fracaso 1/4</span></td></tr>
+          <tr><td class="id">v5</td><td>Punto exacto en 6 tamaños nuevos</td><td><span class="badge b-ok">Cumplido 6/6</span></td></tr>
+          <tr><td class="id">v6</td><td>Otras distribuciones: U² y binaria</td><td><span class="badge b-bad">No cumplido 5/8</span></td></tr>
+          <tr><td class="id">v7</td><td>Teoría por bloques con selección exacta, 7 casos nuevos</td><td><span class="badge b-bad">No cumplido 4/7</span> (6/7 a ±1 paso)</td></tr>
+          <tr><td class="id">v8</td><td>(8,4) uniforme: bloques (0,649) contra triángulo (0,619)</td><td><span class="badge b-ok">Triángulo (0,619)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>El fracaso de v4 fue lo que llevó a la explicación por triángulos.</li>
+      <li>En v6, 4 de los 5 aciertos son predicciones de techo (con U² la teoría da pares a toda densidad): no localizan ningún umbral. De los 4 casos binarios con transición observable, 1 fue exacto.</li>
+      <li>En v7 la teoría por bloques acertó (4,2), (6,3), (9,3) binarios y √U (3,1); falló por un paso en (10,5) y (12,6), y falló en √U (4,1) (predicho 0,511; observado 0,909).</li>
+      <li>En v8, el modelo entrenado en (8,4) con p = 0,649 no es ninguna de las dos candidatas: usa 7 conceptos en 4 dimensiones.</li>
+    </ul>
+
+    <h4>Tres hallazgos de método</h4>
+    <ul>
+      <li>El criterio «norma &gt; 0,5» falla con datos densos: en p = 1, con 20 dimensiones cuenta 27–28 conceptos «representados» sin estructura antipodal.</li>
+      <li>Con pocas semillas el entrenamiento cae en un mínimo local de pesos del mismo signo.</li>
+      <li>Elegir el mejor de 20 entrenamientos con una muestra independiente de 20.000 por modelo tiene un error de 0,002–0,006, mayor que la diferencia entre configuraciones (≈ 0,001 en la binaria; 0,0002–0,0005 en la uniforme). Las pruebas v3 a v6 usaron esa selección; v7 y v8 usan pérdida exacta o muestras comunes.</li>
+    </ul>
+
+    <p class="limits"><strong>Límites.</strong> Modelo de juguete. El umbral depende de dos cortes convencionales; con m = 1 lo fija el corte de norma. El catálogo de bloques está truncado y predijo un paso de más en tres casos. El archivo crudo de v3 está vacío y ya no coincide con su hash; solo sobrevive el resumen.</p>
+    <p class="small muted" style="margin-top:14px"><strong>Artículo en borrador</strong> (v0.2), título de trabajo: <em>Where the First Antipodal Pair Forms: Small-Block Theory and Preregistered Tests of a Density Threshold in Toy Models of Superposition.</em></p>
+  </article>
+
+  <article class="problem" id="p03">
+    <div class="problem-head">
+      <span class="pid">P03</span>
+      <h2>¿La curvatura de Fisher predice el olvido catastrófico?</h2>
+      <span class="badge b-ok">Cumplido</span>
+    </div>
+    <p><strong>Diseño.</strong> MLP 8→32→32→1 (1.377 parámetros). Tarea A: maestro aleatorio; tarea B: la misma función con la entrada rotada 15°, 45°, 90° o 180°. Se entrena A, luego B, y se compara el olvido observado con la predicción cuadrática ΔᵀFΔ, sin ajustar pendiente. 5 semillas.</p>
+
+    <p class="bar-title">R² de la predicción del olvido (k ≤ 100)</p>
+    <div class="bars">
+      <div class="bar"><span>Diagonal (la de EWC)</span><div class="track"><div class="fill bad" style="width:16%"></div></div><span class="v">0,16</span></div>
+      <div class="bar"><span>K-FAC</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="v">0,65</span></div>
+      <div class="bar"><span>Completa</span><div class="track"><div class="fill ok" style="width:99.6%"></div></div><span class="v">0,996</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aproximación de la curvatura</th><th class="num">R² (k ≤ 100)</th><th class="num">R² (k ≤ 1.000)</th></tr></thead>
+        <tbody>
+          <tr><td>Diagonal (la de EWC)</td><td class="num">0,16</td><td class="num">0,13</td></tr>
+          <tr><td>K-FAC</td><td class="num">0,65</td><td class="num">0,62</td></tr>
+          <tr><td>Completa</td><td class="num best">0,996</td><td class="num best">0,995</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Lectura.</strong> En este régimen no falla la aproximación cuadrática sino cómo se aproxima la curvatura: la diagonal ignora las correlaciones entre parámetros, que son las que dominan el olvido.</p>
+    <p class="limits"><strong>Límites.</strong> Red chica (la Fisher completa solo se puede calcular con ≈ 10³ parámetros) y una sola familia de tareas. Que la diagonal de EWC es una aproximación pobre es una crítica ya presente en la literatura (no hicimos búsqueda formal para este problema); lo nuestro es la cuantificación.</p>
+  </article>
+
+  <article class="problem" id="p10">
+    <div class="problem-head">
+      <span class="pid">P10</span>
+      <h2>Pronosticar cuándo «generar n y elegir la mejor» empieza a empeorar</h2>
+      <span class="badge b-ok">Cumplido 6/6 en simulación</span>
+      <span class="badge b-bad">No cumplido con modelos reales (v2)</span>
+    </div>
+    <p><strong>Problema.</strong> Si se generan n respuestas y se elige la mejor según un evaluador automático, con un evaluador imperfecto hay un n a partir del cual la calidad real cae.</p>
+    <p><strong>Diseño.</strong> Recompensa verdadera X ~ N(0,1); evaluador Y = X + σ·t<sub>ν</sub>, con error de colas pesadas (Kwa et al., 2024). Con 500 pares (X, Y) se ajusta (ν, σ) y se pronostica el punto de máximo. 50 réplicas por escenario.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">ν</th><th class="num">σ</th><th class="num">n* verdadero</th><th class="num">Error mediano del pronóstico</th><th class="num">Réplicas dentro de ±25 %</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2,5</td><td class="num">0,5</td><td class="num">34</td><td class="num">3,7 %</td><td class="num">98 %</td></tr>
+          <tr><td class="num">2,5</td><td class="num">1,0</td><td class="num">15</td><td class="num">3,3 %</td><td class="num">100 %</td></tr>
+          <tr><td class="num">3</td><td class="num">0,5</td><td class="num">52</td><td class="num">3,5 %</td><td class="num">100 %</td></tr>
+          <tr><td class="num">3</td><td class="num">1,0</td><td class="num">23</td><td class="num">3,1 %</td><td class="num">100 %</td></tr>
+          <tr><td class="num">4</td><td class="num">0,5</td><td class="num">134</td><td class="num">4,1 %</td><td class="num">98 %</td></tr>
+          <tr><td class="num">4</td><td class="num">1,0</td><td class="num">38</td><td class="num">3,8 %</td><td class="num">100 %</td></tr>
+        </tbody>
+        <caption>El error se mide sobre d* = √KL, la distancia a la política de referencia en el punto de máximo.</caption>
+      </table>
+    </div>
+    <p><strong>Lectura.</strong> Lo que hay que medir es la cola del error del evaluador, no su correlación: un modelo que solo usa la correlación no predice ningún máximo.</p>
+    <p class="limits"><strong>Límites.</strong> Solo simulación, con error aditivo, independiente de X y de forma t de Student. La prueba con generador y evaluador reales (<a href="pruebas.html#p10v2">P10 v2</a>) no encontró ningún máximo: con ese evaluador la calidad real sigue subiendo hasta n = 1.024, y este modelo de error fue el peor pronosticador en 4 de 6 escenarios.</p>
+  </article>
+
+  <article class="problem" id="c01">
+    <div class="problem-head">
+      <span class="pid">C01</span>
+      <h2>Fiabilidad de agentes: ¿cómo crece el riesgo con la longitud de la tarea?</h2>
+      <span class="badge b-ok">Cartera: cumplido</span>
+      <span class="badge b-bad">Tarea: fracaso</span>
+    </div>
+    <p><strong>Datos.</strong> METR eval-analysis-public: time-horizon 1.1 (24.008 corridas, 20 modelos, 228 tareas) y 1.0 como réplica (41.629 corridas, 33 modelos, 170 tareas).</p>
+    <p><strong>Por cartera.</strong> Modelo P(éxito | t) = a·exp(−(t/η)<sup>k</sup>). En 15 de 20 modelos el intervalo de k queda bajo 1 (k mediano 0,63; réplica 0,71): mirando la mezcla de tareas, el riesgo crece menos que la longitud.</p>
+    <p><strong>Por tarea.</strong> Al controlar la dificultad propia de cada tarea con un modelo de fragilidad compartida, ese patrón desaparece:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th class="num">v1.1 (primario)</th><th class="num">v1.0 (réplica)</th></tr></thead>
+        <tbody>
+          <tr><td>k sin fragilidad</td><td class="num">0,61</td><td class="num">0,70</td></tr>
+          <tr><td>k con fragilidad</td><td class="num">1,20 (IC 95 % 1,06–1,36)</td><td class="num">0,81 (IC 0,79–1,45)</td></tr>
+          <tr><td>Heterogeneidad entre tareas σ</td><td class="num">1,86</td><td class="num">1,97</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>El k &lt; 1 de la cartera es un efecto de mezclar tareas de dificultad distinta. Dentro de un tipo de tarea el riesgo es constante o levemente creciente; la «vida media» constante de Ord (2025) no queda refutada.</li>
+      <li>La longitud explica el 66–82 % de la varianza del log-riesgo entre tareas. A igual longitud, una tarea una desviación estándar más difícil tiene ≈ 6,5 veces más riesgo.</li>
+      <li>Con riesgo constante o creciente, verificar al agente a intervalos fijos es la política correcta; un esquema variable casi no ahorra.</li>
+    </ul>
+    <p class="limits"><strong>Límites.</strong> Cada tarea se observa con una sola duración y METR no registra el momento de la falla dentro de la corrida, así que no se puede distinguir «el riesgo cambia mientras el agente avanza» de «las tareas largas tienen otro riesgo por minuto». La réplica 1.0 confirma el veredicto pero no el k &gt; 1. El repositorio de METR no declara licencia; los datos se usaron solo para análisis.</p>
+  </article>
+
+  <nav class="pager">
+    <a href="index.html"><span>Anterior</span>Resumen y mapa</a>
+    <a href="negativos.html" style="text-align:right"><span>Siguiente</span>Negativos</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Eduardo Quiñelen y Miguel Contreras · knowledgetodecisionAI SpA · noviembre de 2026</span>
+    <span>Todas las cifras provienen de los informes por problema del repositorio.</span>
+  </div>
+</footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
