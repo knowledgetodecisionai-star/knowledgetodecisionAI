@@ -572,3 +572,7 @@ a.card:hover::after { transform: translateX(3px); }
 /* El eyebrow conserva su estilo dentro de bloques con párrafos atenuados */
 .section-intro p.eyebrow, .contact-card p.eyebrow { color: var(--accent); font-size: 12.5px; }
 .band-dark .section-intro p.eyebrow { color: #8fb0ff; }
+
+/* Selector de idioma */
+.lang-btn { width: auto; padding: 0 11px; font: 600 12.5px var(--font); letter-spacing: .06em; text-decoration: none; }
+.lang-btn:hover { color: var(--text); }

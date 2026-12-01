@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The four verified results · Research · knowledgetodecisionAI</title>
+  <link rel="alternate" hreflang="es" href="../../lab/verificados.html">
+  <link rel="alternate" hreflang="en" href="verificados.html">
+  <meta name="description" content="Superposition, catastrophic forgetting, best-of-n and agent reliability: the four results verified with sealed predictions.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>try{var t=localStorage.getItem('k2d-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="knowledgetodecisionAI, home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#0e9f9a"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-h)"/><path d="M7.5 21.5 13 15l5 4 6.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 10.5h4v4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="21.5" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#fff"/><circle cx="18" cy="19" r="2.2" fill="#fff"/></svg>
+      <span>knowledgetodecision<b>AI</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Report">
+      <a href="index.html">Summary</a>
+      <a href="verificados.html">Verified</a>
+      <a href="negativos.html">Negative</a>
+      <a href="hallazgos.html">Findings</a>
+      <a href="pruebas.html">New tests</a>
+      <a class="nav-cta" href="../index.html#contacto">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn lang-btn" href="../../lab/verificados.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="page-hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Research</a><span aria-hidden="true">/</span><span>Verified</span></nav>
+    <p class="eyebrow">Section 3</p>
+    <h1>The four verified results</h1>
+    <p class="lede">What came out is what was predicted before running. These are small models, simulations or a public dataset: verified does not mean solved.</p>
+    <div class="toc">
+      <a href="#p08">P08 · Superposition</a>
+      <a href="#p03">P03 · Catastrophic forgetting</a>
+      <a href="#p10">P10 · Best-of-n</a>
+      <a href="#c01">C01 · Agent reliability</a>
+    </div>
+  </div>
+
+  <article class="problem" id="p08">
+    <div class="problem-head">
+      <span class="pid">P08</span>
+      <h2>Superposition: at what density the first antipodal pair appears</h2>
+      <span class="badge b-ok">Verified</span>
+    </div>
+    <p><strong>Problem.</strong> A network with m dimensions stores n &gt; m concepts by “overlapping” them. In the toy model of Elhage et al. (2022), x̂ = ReLU(WᵀWx + b), we ask at what data density p the first pair of concepts pointing in opposite directions appears (norms &gt; 0.5 and cosine &lt; −0.9).</p>
+
+    <h4>Result with uniform magnitudes</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dimensions</th><th>Theory</th><th class="num">Grid point</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>m = 1</td><td>The optimum is asymmetric antipodal from p ≈ 0.95 onward. The smaller norm crosses 0.5 at p ≈ 0.713; the jump to the symmetric solution occurs at p ≈ 0.7065.</td><td class="num">0.681</td><td>4 of 4 cases</td></tr>
+          <tr><td>m = 2</td><td>The triangle (3 concepts at 120°, the fourth dropped) has lower loss than two pairs for p &gt; 0.6445.</td><td class="num">0.619</td><td>(4,2) in v4 and v8</td></tr>
+          <tr><td>m ≥ 3</td><td>No derivation. The pair-free phase is not the triangle: 5 concepts in 3 dimensions, 7 in 4.</td><td class="num">0.619 (observed)</td><td>v3, v5 and v8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Of 16 runs with uniform magnitudes (14 distinct sizes, m from 1 to 30), in 15 the threshold falls at the predicted point; in one, (60,30) with 3 seeds, it falls one step higher. Ten of those runs predate the theory.</p>
+
+    <h4>The six sealed tests</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Test</th><th>What it predicted</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td class="id">v3</td><td>Threshold within the band [0.58, 0.72] for 6 sizes</td><td><span class="badge b-ok">Met 6/6</span></td></tr>
+          <tr><td class="id">v4</td><td>With 20 seeds, 4 sizes shift to 0.681</td><td><span class="badge b-bad">Failure 1/4</span></td></tr>
+          <tr><td class="id">v5</td><td>Exact point for 6 new sizes</td><td><span class="badge b-ok">Met 6/6</span></td></tr>
+          <tr><td class="id">v6</td><td>Other distributions: U² and binary</td><td><span class="badge b-bad">Not met 5/8</span></td></tr>
+          <tr><td class="id">v7</td><td>Block theory with exact selection, 7 new cases</td><td><span class="badge b-bad">Not met 4/7</span> (6/7 within ±1 step)</td></tr>
+          <tr><td class="id">v8</td><td>(8,4) uniform: blocks (0.649) vs. triangle (0.619)</td><td><span class="badge b-ok">Triangle (0.619)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>The v4 failure is what led to the triangle explanation.</li>
+      <li>In v6, 4 of the 5 hits are ceiling predictions (with U² the theory gives pairs at every density): they do not locate any threshold. Of the 4 binary cases with an observable transition, 1 was exact.</li>
+      <li>In v7 the block theory got binary (4,2), (6,3), (9,3) and √U (3,1) right; it was off by one step on (10,5) and (12,6), and it failed on √U (4,1) (predicted 0.511; observed 0.909).</li>
+      <li>In v8, the model trained on (8,4) with p = 0.649 is neither of the two candidates: it uses 7 concepts in 4 dimensions.</li>
+    </ul>
+
+    <h4>Three methodological findings</h4>
+    <ul>
+      <li>The “norm &gt; 0.5” criterion fails with dense data: at p = 1, with 20 dimensions, it counts 27–28 “represented” concepts with no antipodal structure.</li>
+      <li>With few seeds, training falls into a local minimum with same-sign weights.</li>
+      <li>Picking the best of 20 training runs using an independent sample of 20,000 per model has an error of 0.002–0.006, larger than the difference between configurations (≈ 0.001 for the binary one; 0.0002–0.0005 for the uniform one). Tests v3 to v6 used that selection; v7 and v8 use exact loss or common samples.</li>
+    </ul>
+
+    <p class="limits"><strong>Limitations.</strong> Toy model. The threshold depends on two conventional cutoffs; with m = 1 it is set by the norm cutoff. The block catalog is truncated and predicted one step too many in three cases. The raw v3 file is empty and no longer matches its hash; only the summary survives.</p>
+    <p class="small muted" style="margin-top:14px"><strong>Draft paper</strong> (v0.2), working title: <em>Where the First Antipodal Pair Forms: Small-Block Theory and Preregistered Tests of a Density Threshold in Toy Models of Superposition.</em></p>
+  </article>
+
+  <article class="problem" id="p03">
+    <div class="problem-head">
+      <span class="pid">P03</span>
+      <h2>Does Fisher curvature predict catastrophic forgetting?</h2>
+      <span class="badge b-ok">Met</span>
+    </div>
+    <p><strong>Design.</strong> MLP 8→32→32→1 (1,377 parameters). Task A: random teacher; task B: the same function with the input rotated by 15°, 45°, 90° or 180°. The network is trained on A, then on B, and the observed forgetting is compared with the quadratic prediction ΔᵀFΔ, without fitting a slope. 5 seeds.</p>
+
+    <p class="bar-title">R² of the forgetting prediction (k ≤ 100)</p>
+    <div class="bars">
+      <div class="bar"><span>Diagonal (the one used by EWC)</span><div class="track"><div class="fill bad" style="width:16%"></div></div><span class="v">0.16</span></div>
+      <div class="bar"><span>K-FAC</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="v">0.65</span></div>
+      <div class="bar"><span>Full</span><div class="track"><div class="fill ok" style="width:99.6%"></div></div><span class="v">0.996</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Curvature approximation</th><th class="num">R² (k ≤ 100)</th><th class="num">R² (k ≤ 1,000)</th></tr></thead>
+        <tbody>
+          <tr><td>Diagonal (the one used by EWC)</td><td class="num">0.16</td><td class="num">0.13</td></tr>
+          <tr><td>K-FAC</td><td class="num">0.65</td><td class="num">0.62</td></tr>
+          <tr><td>Full</td><td class="num best">0.996</td><td class="num best">0.995</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Interpretation.</strong> In this regime, what fails is not the quadratic approximation but the way the curvature is approximated: the diagonal ignores the correlations between parameters, which are what dominate forgetting.</p>
+    <p class="limits"><strong>Limitations.</strong> Small network (the full Fisher can only be computed with ≈ 10³ parameters) and a single family of tasks. That the EWC diagonal is a poor approximation is a criticism already present in the literature (we did not do a formal search for this problem); our contribution is the quantification.</p>
+  </article>
+
+  <article class="problem" id="p10">
+    <div class="problem-head">
+      <span class="pid">P10</span>
+      <h2>Forecasting when “generate n and pick the best” starts to get worse</h2>
+      <span class="badge b-ok">Met 6/6 in simulation</span>
+      <span class="badge b-bad">Not met with real models (v2)</span>
+    </div>
+    <p><strong>Problem.</strong> If n responses are generated and the best one is picked according to an automatic evaluator, then with an imperfect evaluator there is an n beyond which the true quality drops.</p>
+    <p><strong>Design.</strong> True reward X ~ N(0,1); evaluator Y = X + σ·t<sub>ν</sub>, with heavy-tailed error (Kwa et al., 2024). From 500 (X, Y) pairs, (ν, σ) is fitted and the location of the peak is forecast. 50 replications per scenario.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">ν</th><th class="num">σ</th><th class="num">True n*</th><th class="num">Median forecast error</th><th class="num">Replications within ±25%</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2.5</td><td class="num">0.5</td><td class="num">34</td><td class="num">3.7%</td><td class="num">98%</td></tr>
+          <tr><td class="num">2.5</td><td class="num">1.0</td><td class="num">15</td><td class="num">3.3%</td><td class="num">100%</td></tr>
+          <tr><td class="num">3</td><td class="num">0.5</td><td class="num">52</td><td class="num">3.5%</td><td class="num">100%</td></tr>
+          <tr><td class="num">3</td><td class="num">1.0</td><td class="num">23</td><td class="num">3.1%</td><td class="num">100%</td></tr>
+          <tr><td class="num">4</td><td class="num">0.5</td><td class="num">134</td><td class="num">4.1%</td><td class="num">98%</td></tr>
+          <tr><td class="num">4</td><td class="num">1.0</td><td class="num">38</td><td class="num">3.8%</td><td class="num">100%</td></tr>
+        </tbody>
+        <caption>The error is measured on d* = √KL, the distance to the reference policy at the peak.</caption>
+      </table>
+    </div>
+    <p><strong>Interpretation.</strong> What needs to be measured is the tail of the evaluator's error, not its correlation: a model that uses only the correlation predicts no peak at all.</p>
+    <p class="limits"><strong>Limitations.</strong> Simulation only, with an additive error that is independent of X and Student-t shaped. The test with a real generator and evaluator (<a href="pruebas.html#p10v2">P10 v2</a>) found no peak at all: with that evaluator the true quality keeps rising up to n = 1,024, and this error model was the worst forecaster in 4 of 6 scenarios.</p>
+  </article>
+
+  <article class="problem" id="c01">
+    <div class="problem-head">
+      <span class="pid">C01</span>
+      <h2>Agent reliability: how does risk grow with task length?</h2>
+      <span class="badge b-ok">Portfolio: met</span>
+      <span class="badge b-bad">Task: failure</span>
+    </div>
+    <p><strong>Data.</strong> METR eval-analysis-public: time-horizon 1.1 (24,008 runs, 20 models, 228 tasks) and 1.0 as the replication (41,629 runs, 33 models, 170 tasks).</p>
+    <p><strong>At portfolio level.</strong> Model P(success | t) = a·exp(−(t/η)<sup>k</sup>). In 15 of 20 models the interval for k lies below 1 (median k 0.63; replication 0.71): looking at the mix of tasks, risk grows more slowly than length.</p>
+    <p><strong>At task level.</strong> When each task's own difficulty is controlled for with a shared frailty model, that pattern disappears:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th class="num">v1.1 (primary)</th><th class="num">v1.0 (replication)</th></tr></thead>
+        <tbody>
+          <tr><td>k without frailty</td><td class="num">0.61</td><td class="num">0.70</td></tr>
+          <tr><td>k with frailty</td><td class="num">1.20 (95% CI 1.06–1.36)</td><td class="num">0.81 (CI 0.79–1.45)</td></tr>
+          <tr><td>Between-task heterogeneity σ</td><td class="num">1.86</td><td class="num">1.97</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>The portfolio's k &lt; 1 is an effect of mixing tasks of different difficulty. Within a given type of task the risk is constant or slightly increasing; Ord's (2025) constant “half-life” is not refuted.</li>
+      <li>Length explains 66–82% of the variance in log-risk across tasks. At equal length, a task that is one standard deviation harder carries ≈ 6.5 times the risk.</li>
+      <li>With constant or increasing risk, checking the agent at fixed intervals is the right policy; a variable schedule saves almost nothing.</li>
+    </ul>
+    <p class="limits"><strong>Limitations.</strong> Each task is observed at a single duration, and METR does not record when the failure occurs within the run, so “risk changes as the agent progresses” cannot be distinguished from “long tasks have a different per-minute risk.” The 1.0 replication confirms the verdict but not k &gt; 1. The METR repository does not declare a license; the data were used for analysis only.</p>
+  </article>
+
+  <nav class="pager">
+    <a href="index.html"><span>Previous</span>Summary and map</a>
+    <a href="negativos.html" style="text-align:right"><span>Next</span>Negative</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#0e9f9a"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-f)"/><path d="M7.5 21.5 13 15l5 4 6.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 10.5h4v4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="21.5" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#fff"/><circle cx="18" cy="19" r="2.2" fill="#fff"/></svg><span>knowledgetodecision<b>AI</b></span></a>
+        <p>“Robot macro-arquitectura” report · Eduardo Quiñelen and Miguel Contreras · November 2026. All figures come from the per-problem reports in the repository.</p>
+      </div>
+      <div>
+        <h4>Report</h4>
+        <ul>
+          <li><a href="index.html">Summary and map</a></li>
+          <li><a href="verificados.html">Verified</a></li>
+          <li><a href="negativos.html">Negative</a></li>
+          <li><a href="hallazgos.html">Findings</a></li>
+          <li><a href="pruebas.html">New tests</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../index.html#servicios">Services</a></li>
+          <li><a href="../index.html#como-trabajamos">How we work</a></li>
+          <li><a href="../index.html#contacto">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 knowledgetodecisionAI SpA</span><span>From data to decision</span></div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../../assets/main.js"></script>
+</body>
+</html>

@@ -2,6 +2,12 @@
   const root = document.documentElement;
   root.classList.add('js');
 
+  // ----- Textos según idioma -----
+  const EN = (root.lang || 'es').startsWith('en');
+  const T = EN
+    ? { toLight: 'Switch to light theme', toDark: 'Switch to dark theme', copied: 'Email copied', locale: 'en-US' }
+    : { toLight: 'Cambiar a tema claro', toDark: 'Cambiar a tema oscuro', copied: 'Correo copiado', locale: 'es-CL' };
+
   // ----- Tema claro / oscuro -----
   const themeBtn = document.querySelector('.theme-btn');
   const currentTheme = () =>
@@ -9,7 +15,7 @@
   const syncThemeLabel = () => {
     if (!themeBtn) return;
     const dark = currentTheme() === 'dark';
-    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    themeBtn.setAttribute('aria-label', dark ? T.toLight : T.toDark);
     themeBtn.setAttribute('aria-pressed', String(dark));
   };
   if (themeBtn) {
@@ -94,7 +100,7 @@
     btn.addEventListener('click', async () => {
       const label = btn.querySelector('span');
       const original = label.textContent;
-      try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = 'Correo copiado'; }
+      try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = T.copied; }
       catch (e) { label.textContent = btn.dataset.copy; }
       setTimeout(() => { label.textContent = original; }, 2000);
     });
@@ -120,7 +126,7 @@
 
   // ----- Números que cuentan al aparecer -----
   const counters = document.querySelectorAll('[data-count]');
-  const fmt = new Intl.NumberFormat('es-CL');
+  const fmt = new Intl.NumberFormat(T.locale);
   const runCount = el => {
     const target = Number(el.dataset.count);
     if (reduced || !target) { el.textContent = fmt.format(target); return; }
