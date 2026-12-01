@@ -1,28 +1,220 @@
-// Menú móvil
-const btn = document.querySelector('.menu-btn');
-const nav = document.querySelector('.nav');
-if (btn && nav) {
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-}
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
 
-// Marca la página actual en el menú
-const here = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav a').forEach(a => {
-  if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
-});
+  // ----- Tema claro / oscuro -----
+  const themeBtn = document.querySelector('.theme-btn');
+  const currentTheme = () =>
+    root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const syncThemeLabel = () => {
+    if (!themeBtn) return;
+    const dark = currentTheme() === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  };
+  if (themeBtn) {
+    if (!root.dataset.theme) root.dataset.theme = currentTheme();
+    syncThemeLabel();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('k2d-theme', root.dataset.theme); } catch (e) {}
+      syncThemeLabel();
+    });
+  }
 
-// Filtro de la tabla de los 16 problemas
-const filters = document.querySelector('[data-filter-for]');
-if (filters) {
-  const rows = document.querySelectorAll(`#${filters.dataset.filterFor} tbody tr`);
-  filters.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const f = b.dataset.f;
-    rows.forEach(r => { r.hidden = f !== 'all' && r.dataset.group !== f; });
+  // ----- Menú móvil -----
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.querySelector('.nav');
+  const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  }
+
+  // ----- Página actual en el menú -----
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav a').forEach(a => {
+    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
   });
-}
+
+  // ----- Sección activa al hacer scroll (portada) -----
+  const anchorLinks = [...document.querySelectorAll('.nav a[href^="#"]:not(.nav-cta)')];
+  if (anchorLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map(anchorLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          anchorLinks.forEach(a => a.classList.remove('active'));
+          map.get(en.target.id)?.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  // ----- Header, progreso de lectura y volver arriba -----
+  const header = document.querySelector('.site-header');
+  const progress = document.querySelector('.progress');
+  const toTop = document.querySelector('.to-top');
+  const onScroll = () => {
+    const y = scrollY;
+    header?.classList.toggle('scrolled', y > 8);
+    toTop?.classList.toggle('show', y > 900);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ----- Aparición suave al hacer scroll -----
+  const reveal = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    reveal.forEach((el, i) => {
+      el.style.transitionDelay = `${(Number(el.dataset.reveal) || 0) * 70}ms`;
+      io.observe(el);
+    });
+  } else {
+    reveal.forEach(el => el.classList.add('in'));
+  }
+
+  // ----- Copiar correo -----
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('span');
+      const original = label.textContent;
+      try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = 'Correo copiado'; }
+      catch (e) { label.textContent = btn.dataset.copy; }
+      setTimeout(() => { label.textContent = original; }, 2000);
+    });
+  });
+
+  // ----- Filtro de la tabla de los 16 problemas -----
+  const filters = document.querySelector('[data-filter-for]');
+  if (filters) {
+    const rows = document.querySelectorAll(`#${filters.dataset.filterFor} tbody tr`);
+    filters.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.f;
+      rows.forEach(r => { r.hidden = f !== 'all' && r.dataset.group !== f; });
+    });
+  }
+  // =========================================================
+  // Efectos de mouse y scroll
+  // =========================================================
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ----- Números que cuentan al aparecer -----
+  const counters = document.querySelectorAll('[data-count]');
+  const fmt = new Intl.NumberFormat('es-CL');
+  const runCount = el => {
+    const target = Number(el.dataset.count);
+    if (reduced || !target) { el.textContent = fmt.format(target); return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = fmt.format(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  };
+
+  // ----- Elementos que se "dibujan" al entrar en pantalla -----
+  const drawables = document.querySelectorAll('.process, .bars');
+  if ('IntersectionObserver' in window) {
+    const once = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        if (el.matches('[data-count]')) runCount(el); else el.classList.add('drawn');
+        once.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    counters.forEach(el => once.observe(el));
+    drawables.forEach(el => once.observe(el));
+  } else {
+    drawables.forEach(el => el.classList.add('drawn'));
+  }
+
+  if (reduced) return;
+
+  // ----- Foco de luz que sigue al cursor en las tarjetas -----
+  if (finePointer) {
+    document.querySelectorAll('.service, .problem-card, .fact, .card, .rule, .stat, .contact-card, .pager a, .principle')
+      .forEach(el => {
+        el.classList.add('spot');
+        el.addEventListener('pointermove', e => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+        el.addEventListener('pointerleave', () => {
+          el.style.removeProperty('--mx');
+          el.style.removeProperty('--my');
+        });
+      });
+
+    // ----- Botones magnéticos -----
+    document.querySelectorAll('.btn-primary, .btn-light').forEach(btn => {
+      btn.classList.add('magnetic');
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18;
+        const y = (e.clientY - r.top - r.height / 2) * 0.3;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  // ----- Portada: inclinación 3D, brillo que sigue al mouse y parallax -----
+  const hero = document.querySelector('.home-hero');
+  const art = document.querySelector('.hero-visual svg');
+  if (hero && art) {
+    let tiltX = 0, tiltY = 0, scrollShift = 0, raf = 0;
+    const paint = () => {
+      raf = 0;
+      art.style.transform = `translate3d(0, ${scrollShift}px, 0) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    if (finePointer) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        tiltY = px * 10;
+        tiltX = -py * 8;
+        hero.style.setProperty('--gx', `${px * 120}px`);
+        hero.style.setProperty('--gy', `${py * 90}px`);
+        queue();
+      });
+      hero.addEventListener('pointerleave', () => {
+        tiltX = tiltY = 0;
+        hero.style.removeProperty('--gx');
+        hero.style.removeProperty('--gy');
+        queue();
+      });
+    }
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (y > hero.offsetHeight) return;
+      scrollShift = y * -0.12;
+      queue();
+    }, { passive: true });
+  }
+})();
