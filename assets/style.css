@@ -197,7 +197,7 @@ li { margin: 6px 0; }
 :root[data-theme="dark"] .theme-btn .moon { display: block; }
 .menu-btn { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .menu-btn { display: inline-grid; }
   .header-actions { margin-left: auto; }
   .nav {
@@ -247,7 +247,8 @@ li { margin: 6px 0; }
   filter: blur(10px);
 }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
-.home-hero h1 { font-size: clamp(40px, 5.6vw, 64px); max-width: 13ch; letter-spacing: -.032em; }
+.hero-grid > :first-child { container-type: inline-size; min-width: 0; }
+.home-hero h1 { font-size: clamp(26px, 5.6vw, 56px); font-size: min(56px, 9.8cqi); max-width: none; white-space: nowrap; letter-spacing: -.032em; }
 .home-hero .lede { font-size: clamp(17px, 1.7vw, 20px); }
 .hero-visual { position: relative; }
 .hero-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -393,6 +394,13 @@ section { padding: 96px 0; }
 .principle h3 { margin: 0 0 8px; font-size: 17.5px; }
 .principle p { margin: 0; color: var(--muted); font-size: 15px; }
 @media (max-width: 960px) { .principles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 360px) {
+  .brand { font-size: 13.5px; }
+  .brand .logo { display: none; }
+  .icon-btn { width: 32px; height: 32px; }
+  .header-actions { gap: 3px; }
+  .header-inner { gap: 8px; }
+}
 @media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }
 
 /* Contacto */
@@ -483,7 +491,8 @@ section { padding: 96px 0; }
 .gates { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 20px 0 28px; }
 .gate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 13px; line-height: 1.35; }
 .gate b { display: block; font-family: var(--mono); color: var(--accent); font-size: 12px; margin-bottom: 2px; }
-@media (max-width: 860px) { .gates { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 860px) { .gates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .rule { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
