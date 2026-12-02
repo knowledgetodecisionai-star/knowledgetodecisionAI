@@ -269,6 +269,9 @@ li { margin: 6px 0; }
 .flow-svg .ico-2 { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .flow-svg .track { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
 .flow-svg .flow { fill: none; stroke: url(#flowGrad); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 10; animation: dash 1.6s linear infinite; }
+.flow-svg .node-ext { stroke: var(--accent-2); stroke-dasharray: 4 4; }
+.flow-svg .t-ext { fill: var(--accent-2); }
+.flow-svg .flow-ext { stroke: var(--accent-2); }
 .flow-svg .bar-bg { fill: var(--surface-2); }
 .flow-svg .bar-fg { fill: url(#flowGrad); }
 .flow-svg .ok-dot { fill: var(--ok); }
