@@ -161,19 +161,14 @@
   const thr = document.querySelector('.thr-demo');
   if (thr) {
     const D = JSON.parse(thr.dataset.thr);
-    const zones = thr.querySelector('.thr-zones');
-    const ci = thr.querySelector('.thr-ci');
-    const range = thr.querySelector('input[type=range]');
-    const out = thr.querySelector('.thr-out');
-    const mag = thr.querySelector('.thr-mag');
-    const ciLbl = thr.querySelector('.thr-ci-lbl');
-    const ciTxt = thr.querySelector('.thr-ci-txt');
-    const judg = thr.querySelector('.thr-judg');
-    const legend = thr.querySelector('.thr-legend');
-    const tabs = [...thr.querySelectorAll('.thr-tab')];
+    const $ = s => thr.querySelector(s);
+    const zones = $('.thr-zones'), ci = $('.thr-ci'), range = $('input[type=range]'), out = $('.thr-out');
+    const mag = $('.thr-mag'), ciLbl = $('.thr-ci-lbl'), ciTxt = $('.thr-ci-txt'), judg = $('.thr-judg'), legend = $('.thr-legend');
+    const outTabs = [...thr.querySelectorAll('.thr-outs .thr-tab')];
+    const precTabs = [...thr.querySelectorAll('.thr-prec .thr-tab')];
     const pct = v => `${Math.min(Math.max(v / D.max, 0), 1) * 100}%`;
     const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
-    let cur = 0;
+    let cur = 0, k = D.k[1];
     const drawZones = () => {
       const t = D.outcomes[cur];
       const edges = [0, ...t, Infinity];
@@ -185,28 +180,30 @@
       legend.textContent = D.cats.map((c, i) =>
         i === 0 ? `${c} < ${t[0]}` : i < 3 ? `${c} ${t[i - 1]}–${t[i] - 1}` : `${c} ≥ ${t[2]}`).join(' · ');
     };
+    // Valores negativos = el intervalo incluye daño (más eventos); para la categoría cuentan como trivial
     const cat = v => { const t = D.outcomes[cur]; return v < t[0] ? 0 : v < t[1] ? 1 : v < t[2] ? 2 : 3; };
     const update = () => {
       const e = Number(range.value);
-      const lo = Math.max(1, Math.round(e * 11 / 27)), hi = Math.round(e * 42 / 27);
+      // El ancho del intervalo depende de la cantidad de evidencia, no del tamaño del efecto
+      const lo = Math.round(e - 16 * k), hi = Math.round(e + 15 * k);
       out.textContent = e;
       ci.style.left = pct(lo);
       ci.style.width = `calc(${pct(hi)} - ${pct(lo)})`;
-      ci.querySelector('.thr-est').style.setProperty('--e', `${(e - lo) / Math.max(hi - lo, 1) * 100}%`);
+      const vlo = Math.max(lo, 0), vhi = Math.min(hi, D.max);
+      ci.querySelector('.thr-est').style.setProperty('--e', `${(e - vlo) / Math.max(vhi - vlo, 1) * 100}%`);
       const c = cat(e), cl = cat(lo), ch = cat(hi);
       mag.textContent = D.cats[c];
       mag.className = `thr-chip thr-mag z${c}`;
-      ciLbl.textContent = fill(D.r_ci, { lo, hi });
-      ciTxt.textContent = cl === ch ? fill(D.r_one, { a: D.cats[cl] }) : fill(D.r_from_to, { a: D.cats[cl].toLowerCase(), b: D.cats[ch].toLowerCase() });
-      const crosses = cl !== ch;
+      ciLbl.textContent = lo < 0 ? fill(D.r_ci_neg, { lo: -lo, hi }) : fill(D.r_ci, { lo, hi });
+      const low = lo < 0 ? D.harm : D.cats[cl].toLowerCase();
+      const crosses = cl !== ch || lo < 0;
+      ciTxt.textContent = crosses ? fill(D.r_from_to, { a: low, b: D.cats[ch].toLowerCase() }) : fill(D.r_one, { a: D.cats[cl] });
       judg.textContent = crosses ? D.j_cross : D.j_ok;
       judg.classList.toggle('warn', crosses);
     };
-    tabs.forEach(b => b.addEventListener('click', () => {
-      cur = Number(b.dataset.i);
-      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      drawZones(); update();
-    }));
+    const pick = (tabs, b) => tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    outTabs.forEach(b => b.addEventListener('click', () => { cur = Number(b.dataset.i); pick(outTabs, b); drawZones(); update(); }));
+    precTabs.forEach(b => b.addEventListener('click', () => { k = D.k[Number(b.dataset.k)]; pick(precTabs, b); update(); }));
     range.addEventListener('input', update);
     drawZones(); update();
   }
