@@ -157,6 +157,60 @@
     drawables.forEach(el => el.classList.add('drawn'));
   }
 
+  // ----- Simulador de umbrales de magnitud de efecto -----
+  const thr = document.querySelector('.thr-demo');
+  if (thr) {
+    const D = JSON.parse(thr.dataset.thr);
+    const zones = thr.querySelector('.thr-zones');
+    const ci = thr.querySelector('.thr-ci');
+    const range = thr.querySelector('input[type=range]');
+    const out = thr.querySelector('.thr-out');
+    const mag = thr.querySelector('.thr-mag');
+    const ciLbl = thr.querySelector('.thr-ci-lbl');
+    const ciTxt = thr.querySelector('.thr-ci-txt');
+    const judg = thr.querySelector('.thr-judg');
+    const legend = thr.querySelector('.thr-legend');
+    const tabs = [...thr.querySelectorAll('.thr-tab')];
+    const pct = v => `${Math.min(Math.max(v / D.max, 0), 1) * 100}%`;
+    const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+    let cur = 0;
+    const drawZones = () => {
+      const t = D.outcomes[cur];
+      const edges = [0, ...t, Infinity];
+      zones.innerHTML = D.cats.map((c, i) => {
+        const a = Math.min(edges[i], D.max), b = Math.min(edges[i + 1], D.max);
+        const w = (b - a) / D.max * 100;
+        return `<div class="thr-zone z${i}" style="left:${a / D.max * 100}%;width:${w}%">${w > 15 ? c : ''}</div>`;
+      }).join('');
+      legend.textContent = D.cats.map((c, i) =>
+        i === 0 ? `${c} < ${t[0]}` : i < 3 ? `${c} ${t[i - 1]}–${t[i] - 1}` : `${c} ≥ ${t[2]}`).join(' · ');
+    };
+    const cat = v => { const t = D.outcomes[cur]; return v < t[0] ? 0 : v < t[1] ? 1 : v < t[2] ? 2 : 3; };
+    const update = () => {
+      const e = Number(range.value);
+      const lo = Math.max(1, Math.round(e * 11 / 27)), hi = Math.round(e * 42 / 27);
+      out.textContent = e;
+      ci.style.left = pct(lo);
+      ci.style.width = `calc(${pct(hi)} - ${pct(lo)})`;
+      ci.querySelector('.thr-est').style.setProperty('--e', `${(e - lo) / Math.max(hi - lo, 1) * 100}%`);
+      const c = cat(e), cl = cat(lo), ch = cat(hi);
+      mag.textContent = D.cats[c];
+      mag.className = `thr-chip thr-mag z${c}`;
+      ciLbl.textContent = fill(D.r_ci, { lo, hi });
+      ciTxt.textContent = cl === ch ? fill(D.r_one, { a: D.cats[cl] }) : fill(D.r_from_to, { a: D.cats[cl].toLowerCase(), b: D.cats[ch].toLowerCase() });
+      const crosses = cl !== ch;
+      judg.textContent = crosses ? D.j_cross : D.j_ok;
+      judg.classList.toggle('warn', crosses);
+    };
+    tabs.forEach(b => b.addEventListener('click', () => {
+      cur = Number(b.dataset.i);
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      drawZones(); update();
+    }));
+    range.addEventListener('input', update);
+    drawZones(); update();
+  }
+
   // ----- Portafolio: línea vertical que se llena y paso activo -----
   const pipeline = document.querySelector('.pipeline');
   if (pipeline) {

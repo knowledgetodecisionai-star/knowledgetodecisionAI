@@ -23,4 +23,4 @@ Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `
 Cada página en español tiene su par en `en/` con la misma ruta. Al editar un texto, actualiza ambas versiones. El botón ES/EN de la cabecera enlaza a la página equivalente.
 
 ## Colores
-La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--navy-950`), verde azulado (`--teal-*`), ámbar para avisos y grises fríos. Para diseñar usa los tokens semánticos (`--accent`, `--btn-bg`, `--surface`…), que cambian solos entre tema claro y oscuro. Vista visual en `guia/index.html`.
+La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--navy-950`), turquesa (`--turquoise-50` a `--turquoise-900`, acento de la interfaz), ámbar para avisos y grises fríos. Para diseñar usa los tokens semánticos (`--accent`, `--btn-bg`, `--surface`…), que cambian solos entre tema claro y oscuro. Vista visual en `guia/index.html`.
