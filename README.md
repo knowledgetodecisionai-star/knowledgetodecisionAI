@@ -6,6 +6,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 - `lab/` — informe de investigación «Robot macro-arquitectura»
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
+- `guia/` — guía de colores (paleta y tokens), sin enlace desde el sitio
 - `interno/` — páginas internas del informe; ignoradas por git, no se publican
 
 ## Ver en local
@@ -20,3 +21,6 @@ Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `
 
 ## Idiomas
 Cada página en español tiene su par en `en/` con la misma ruta. Al editar un texto, actualiza ambas versiones. El botón ES/EN de la cabecera enlaza a la página equivalente.
+
+## Colores
+La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--navy-950`), verde azulado (`--teal-*`), ámbar para avisos y grises fríos. Para diseñar usa los tokens semánticos (`--accent`, `--btn-bg`, `--surface`…), que cambian solos entre tema claro y oscuro. Vista visual en `guia/index.html`.
