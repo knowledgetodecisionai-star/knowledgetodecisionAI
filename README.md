@@ -2,7 +2,8 @@
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
-- `index.html` — portada de la empresa (servicios, método, investigación, contacto)
+- `index.html` — portada de la empresa (servicios, método, investigación, resumen del portafolio, contacto)
+- `portafolio.html` — casos completos: motor de síntesis de evidencia y umbrales de magnitud de efecto (con simulador)
 - `lab/` — informe de investigación «Robot macro-arquitectura»
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos

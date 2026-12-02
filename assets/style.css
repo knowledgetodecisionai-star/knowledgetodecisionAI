@@ -814,3 +814,16 @@ a.card:hover::after { transform: translateX(3px); }
 .service:hover .chips li { border-color: color-mix(in srgb, var(--focus) 35%, var(--line)); }
 .thr-prec { margin-bottom: 22px; }
 .thr-outs { margin-bottom: 16px; }
+
+/* Portafolio: resumen en portada y página propia */
+.pf-teaser { border-top: 1px solid var(--line); }
+.pf-cards { margin-bottom: 28px; }
+.pf-card { padding: 28px; }
+.pf-thumb { display: flex; gap: 8px; align-items: center; height: 64px; margin-bottom: 18px; }
+.pf-thumb .pico-l { width: 40px; height: 40px; font-size: 18px; }
+.thr-thumb { position: relative; gap: 0; height: 64px; }
+.thr-thumb span { height: 18px; flex: 1; }
+.thr-thumb span:first-child { border-radius: 6px 0 0 6px; } .thr-thumb span:nth-child(4) { border-radius: 0 6px 6px 0; flex: 2.2; }
+.thr-thumb i { position: absolute; left: 34%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 3px solid var(--surface); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px var(--text); }
+.pf-cta { border-top: 1px solid var(--line); }
+.page-hero + .portfolio { border-top: 0; }
