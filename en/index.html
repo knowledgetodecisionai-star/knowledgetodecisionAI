@@ -32,6 +32,7 @@
       <a href="#servicios">Services</a>
       <a href="#como-trabajamos">How we work</a>
       <a href="#investigacion">Research</a>
+      <a href="#portafolio">Portfolio</a>
       <a href="#principios">Principles</a>
       <a class="nav-cta" href="#contacto">Contact</a>
     </nav>
@@ -258,6 +259,79 @@
     </div>
   </section>
 
+  <!-- PORTAFOLIO -->
+  <section id="portafolio" class="portfolio">
+    <div class="wrap pf-grid">
+      <div class="pf-intro">
+        <div class="pf-sticky" data-reveal>
+          <p class="eyebrow">Portfolio · Featured case</p>
+          <h2>Evidence synthesis engine</h2>
+          <p class="pf-lede">From the question to the decision table. A system that finds studies, screens them, extracts the PICO information, runs the meta-analysis and produces the summary of findings table, with human review where it changes the outcome.</p>
+          <ul class="pf-results"><li><b>12,033</b><span>records screened in a real project, of which 3.3% turned out to be relevant</span></li><li><b>500 = 2,000</b><span>500 human labels spread across vote levels validate screening as well as 2,000 at random</span></li><li><b>6 steps</b><span>from question to decision, with every inclusion and exclusion traceable</span></li></ul>
+          <ul class="chips"><li>Literature search</li><li>LLM</li><li>Model ensemble</li><li>Meta-analysis</li><li>GRADE</li></ul>
+          <a class="btn btn-primary" href="#contacto">I want something like this
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <ol class="pipeline">
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">1</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Question</p>
+            <h3>Frame the PICO question</h3>
+            <p>We define with your team the question to answer. That structure drives the search, the inclusion criteria and the extraction.</p>
+            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p">P</span><div><small>Population</small><b>Adults with the condition of interest</b></div></div><div class="pico-row"><span class="pico-l pico-i">I</span><div><small>Intervention</small><b>Treatment A</b></div></div><div class="pico-row"><span class="pico-l pico-c">C</span><div><small>Comparator</small><b>Usual care or placebo</b></div></div><div class="pico-row"><span class="pico-l pico-o">O</span><div><small>Outcome</small><b>Hospitalization at 12 months</b></div></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">2</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Search</p>
+            <h3>Find every study</h3>
+            <p>The engine turns the question into search strategies, queries the bibliographic sources and removes duplicates.</p>
+            <div class="mock"><div class="mock-head"><span>Search and deduplication</span><span class="mock-tag">Sample data</span></div><code class="query">("treatment A") AND (adults) AND (randomized trial)</code><div class="funnel"><div class="f-row"><div class="f-bar" style="--w:100%"></div><span>Records identified</span><b>3,482</b></div><div class="f-row"><div class="f-bar" style="--w:76%"></div><span>After deduplication</span><b>2,641</b></div><div class="f-row"><div class="f-bar" style="--w:22%"></div><span>Full-text review</span><b>118</b></div><div class="f-row"><div class="f-bar" style="--w:8%"></div><span>Studies included</span><b>9</b></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">3</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Screening</p>
+            <h3>Screen with a model ensemble</h3>
+            <p>Several language models vote on whether each record meets the criteria. Unclear cases go to human review, and validation is spread across vote levels.</p>
+            <div class="mock"><div class="mock-head"><span>Votes per record</span><span class="mock-tag">Sample data</span></div><div class="scr-row"><span class="scr-t">Randomized trial: treatment A vs. placebo</span><span class="votes" aria-label="5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="verdict v-in">Include</span></div><div class="scr-row"><span class="scr-t">Retrospective cohort with an active comparator</span><span class="votes" aria-label="3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="verdict v-rev">Human review</span></div><div class="scr-row"><span class="scr-t">Narrative review with no original data</span><span class="votes" aria-label="1/5"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="verdict v-out">Exclude</span></div><p class="mock-note">5 models vote on each record. Human review focuses where the votes disagree.</p></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">4</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Extraction</p>
+            <h3>Extract PICO and results</h3>
+            <p>From each included study we extract the population, intervention, comparator, outcome and effect data, with a reference to the source page.</p>
+            <div class="mock"><div class="mock-head"><span>Extraction table</span><span class="mock-tag">Sample data</span></div><table class="mini"><thead><tr><th>Study</th><th class="num">n</th><th>Design</th><th class="num">RR</th></tr></thead><tbody><tr><td>Study 1</td><td class="num">412</td><td>RCT</td><td class="num">0.78</td></tr><tr><td>Study 2</td><td class="num">538</td><td>RCT</td><td class="num">0.91</td></tr><tr><td>Study 3</td><td class="num">296</td><td>RCT</td><td class="num">0.70</td></tr><tr><td>Study 4</td><td class="num">460</td><td>Multicenter RCT</td><td class="num">0.88</td></tr></tbody></table></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">5</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Meta-analysis</p>
+            <h3>Pool the results</h3>
+            <p>Effects are pooled with a random-effects model, and heterogeneity and robustness are assessed.</p>
+            <div class="mock"><div class="mock-head"><span>Forest plot</span><span class="mock-tag">Sample data</span></div><svg class="forest" viewBox="0 0 400 234" role="img" aria-label="Sample forest plot with five studies and a pooled effect of 0.82"><text class="fp-ax" x="189.0" y="12" text-anchor="end">← Favors intervention</text><text class="fp-ax" x="201.0" y="12">Favors comparator →</text><line class="fp-null" x1="195.0" y1="20" x2="195.0" y2="194"/><line class="fp-axis" x1="100.0" y1="194" x2="290.0" y2="194"/><text class="fp-lbl" x="0" y="38">Study 1</text><line class="fp-ci" x1="120.3" y1="34" x2="201.7" y2="34"/><rect class="fp-box" x="157.1" y="30.2" width="7.6" height="7.6"/><text class="fp-val" x="400" y="38" text-anchor="end">0.78 (0.58–1.05)</text><text class="fp-lbl" x="0" y="64">Study 2</text><line class="fp-ci" x1="146.1" y1="60" x2="217.7" y2="60"/><rect class="fp-box" x="177.9" y="55.8" width="8.4" height="8.4"/><text class="fp-val" x="400" y="64" text-anchor="end">0.91 (0.70–1.18)</text><text class="fp-lbl" x="0" y="90">Study 3</text><line class="fp-ci" x1="105.4" y1="86" x2="186.5" y2="86"/><rect class="fp-box" x="142.4" y="82.3" width="7.4" height="7.4"/><text class="fp-val" x="400" y="90" text-anchor="end">0.70 (0.52–0.94)</text><text class="fp-lbl" x="0" y="116">Study 4</text><line class="fp-ci" x1="138.1" y1="112" x2="216.5" y2="112"/><rect class="fp-box" x="173.5" y="108.0" width="8.0" height="8.0"/><text class="fp-val" x="400" y="116" text-anchor="end">0.88 (0.66–1.17)</text><text class="fp-lbl" x="0" y="142">Study 5</text><line class="fp-ci" x1="127.3" y1="138" x2="201.7" y2="138"/><rect class="fp-box" x="160.1" y="133.7" width="8.6" height="8.6"/><text class="fp-val" x="400" y="142" text-anchor="end">0.80 (0.61–1.05)</text><text class="fp-lbl fp-b" x="0" y="176">Pooled</text><polygon class="fp-dia" points="150.0,172 167.8,164 185.1,172 167.8,180"/><text class="fp-val fp-b" x="400" y="176" text-anchor="end">0.82 (0.72–0.93)</text><line class="fp-tick" x1="100.0" y1="194" x2="100.0" y2="198"/><text class="fp-ax" x="100.0" y="210" text-anchor="middle">0.5</text><line class="fp-tick" x1="195.0" y1="194" x2="195.0" y2="198"/><text class="fp-ax" x="195.0" y="210" text-anchor="middle">1</text><line class="fp-tick" x1="290.0" y1="194" x2="290.0" y2="198"/><text class="fp-ax" x="290.0" y="210" text-anchor="middle">2</text><text class="fp-ax" x="195.0" y="228" text-anchor="middle">Risk ratio (log scale)</text></svg><p class="mock-note">Random-effects model · I² = 12%</p></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">6</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Decision</p>
+            <h3>Generate the summary table</h3>
+            <p>The summary of findings table brings together relative effect, absolute effect and certainty of evidence (GRADE) on one page, ready for decision-making.</p>
+            <div class="mock"><div class="mock-head"><span>Summary of findings</span><span class="mock-tag">Sample data</span></div><table class="mini sof"><thead><tr><th>Outcome</th><th>Relative effect</th><th>Absolute effect</th><th>Certainty</th></tr></thead><tbody><tr><td>Hospitalization at 12 months</td><td>RR 0.82 (0.72–0.93)</td><td>27 fewer per 1,000 (42 to 11 fewer)</td><td><span class="grade g-mod" aria-label="Moderate">⊕⊕⊕◯</span> Moderate</td></tr><tr><td>Serious adverse events</td><td>RR 1.04 (0.85–1.27)</td><td>2 more per 1,000 (7 fewer to 13 more)</td><td><span class="grade g-low" aria-label="Low">⊕⊕◯◯</span> Low</td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Probable benefit on hospitalization, with moderate certainty; no clear difference in adverse events.</span></div></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <div class="wrap">
     <!-- PRINCIPIOS -->
     <section id="principios">
@@ -340,6 +414,7 @@
         <ul>
           <li><a href="#como-trabajamos">How we work</a></li>
           <li><a href="lab/index.html">Research</a></li>
+          <li><a href="#portafolio">Portfolio</a></li>
           <li><a href="#principios">Principles</a></li>
           <li><a href="#contacto">Contact</a></li>
         </ul>

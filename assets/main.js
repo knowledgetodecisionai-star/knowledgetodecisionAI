@@ -157,6 +157,29 @@
     drawables.forEach(el => el.classList.add('drawn'));
   }
 
+  // ----- Portafolio: línea vertical que se llena y paso activo -----
+  const pipeline = document.querySelector('.pipeline');
+  if (pipeline) {
+    const steps = [...pipeline.querySelectorAll('.pl-step')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = pipeline.getBoundingClientRect();
+      const mid = innerHeight * 0.55;
+      const p = Math.min(Math.max((mid - r.top) / r.height, 0), 1);
+      pipeline.style.setProperty('--p', p.toFixed(4));
+      let active = -1;
+      steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) active = i; });
+      steps.forEach((s, i) => {
+        s.classList.toggle('active', i === active);
+        s.classList.toggle('done', i < active);
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   if (reduced) return;
 
   // ----- Foco de luz que sigue al cursor en las tarjetas -----
