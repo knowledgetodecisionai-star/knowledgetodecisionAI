@@ -31,7 +31,7 @@ La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--n
 - Fondo blanco, líneas finas y poco uso de tarjetas. Dos bandas de color separan bloques: `--tint` (especialidad) y `--ink` (investigación y contacto).
 - El titular de la portada va siempre en una línea: su tamaño se calcula según el ancho de la columna (`.hero-head` con `container-type`).
 - Efectos de mouse y scroll en `assets/main.js`; se desactivan con «reducir movimiento».
-- Vidrio (glass), al estilo de macOS: barra superior flotante, diagrama de portada, tarjetas del portafolio, cifras de investigación y panel de contacto son translúcidos y desenfocan lo que tienen detrás. Los estilos están al final de `assets/style.css` (bloque «Vidrio»): `--glass`, `--glass-bar`, `--glass-blur`, y los resplandores `--glow-a` / `--glow-b` que van detrás.
+- Vidrio (glass), al estilo de macOS: barra superior flotante, diagrama de portada, tarjetas del portafolio, cifras de investigación y panel de contacto son translúcidos y desenfocan lo que tienen detrás. Los estilos están al final de `assets/style.css` (bloque «Vidrio»): `--glass`, `--glass-bar`, `--glass-sheet` (menú del celular), y los resplandores `--glow-a` / `--glow-b` que van detrás.
 - Si el visitante tiene activado «Reducir transparencia» en su sistema (en Mac: Ajustes del Sistema → Accesibilidad → Pantalla), las superficies de vidrio se muestran casi opacas. Chrome respeta ese ajuste; otros navegadores pueden no hacerlo.
 
 ## Imágenes de los servicios
