@@ -52,20 +52,23 @@
 <main id="main">
   <!-- HERO -->
   <div class="home-hero">
-    <div class="wrap hero-grid">
-      <div>
+    <div class="wrap">
+      <div class="hero-head">
         <p class="eyebrow" data-reveal>Software · Data · Artificial intelligence</p>
         <h1 data-reveal="1">From data to <span class="grad-text">decision</span></h1>
-        <p class="lede" data-reveal="2">We build custom software, organize and manage your data, and help you use artificial intelligence where it truly pays off. Our specialty is health and clinical sciences: evidence synthesis, meta-analysis and decision support. Before we build anything, we agree on how we will measure whether it worked.</p>
-        <div class="ctas" data-reveal="3">
-          <a class="btn btn-primary" href="#contacto">Let’s talk about your project
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#servicios">See services</a>
-        </div>
       </div>
-
-      <div class="hero-visual" data-reveal="2">
-        <svg class="flow-svg" viewBox="0 0 560 360" role="img" aria-labelledby="flow-title flow-desc">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="lede" data-reveal="2">We build custom software, organize your data and apply artificial intelligence where it truly pays off. Before we build anything, we agree with you on how we will measure whether it worked.</p>
+          <div class="ctas" data-reveal="3">
+            <a class="btn btn-primary" href="#contacto">Let’s talk about your project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#servicios">See services</a>
+          </div>
+          <p class="hero-note" data-reveal="4"><span>Specialty</span>Health and clinical sciences: evidence synthesis, meta-analysis and decision support. <a href="#portafolio">See our experience</a></p>
+        </div>
+        <figure class="hero-visual" data-reveal="2">
+          <svg class="flow-svg" viewBox="0 0 560 360" role="img" aria-labelledby="flow-title flow-desc">
           <title id="flow-title">From data to decision</title>
           <desc id="flow-desc">Spreadsheets, databases, documents and scientific journals searched in external sources are integrated, go through an artificial intelligence model and end in a traceable decision with an agreed metric.</desc>
           <defs>
@@ -143,110 +146,144 @@
             <text class="t-sm" x="516" y="316" text-anchor="middle" style="fill:var(--accent)">met</text>
           </g>
         </svg>
+          <figcaption>Illustrative example · from sources to a logged, measurable decision</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 
-  <!-- FRANJA DE CONFIANZA -->
-  <div class="trust">
+  <!-- CIFRAS -->
+  <section class="trust" aria-label="Our research in numbers">
     <div class="wrap trust-grid">
       <div class="trust-item"><b data-count="16">16</b><span>AI problems investigated with our own method</span></div>
       <div class="trust-item"><b><span data-count="100">100</span>%</b><span>of experiments with a prediction sealed before running</span></div>
-      <div class="trust-item"><b data-count="6">6</b><span>negative results published in the same detail</span></div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
-        <span>Every result logged with a chained hash and UTC timestamp</span>
+      <div class="trust-item"><b data-count="6">6</b><span>negative results published in the same detail as the successes</span></div>
+      <div class="trust-item"><b class="mono">sha256</b><span>every result sealed with a chained hash and UTC timestamp</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap split">
+      <div class="split-head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2>What we do</h2>
+        <p>Four service lines that combine to fit each project. Hire just one, or a team that covers the whole cycle, from data to decision.</p>
+        <a class="link-arrow" href="#contacto">Tell us about your case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="services">
+        <article class="service" data-reveal>
+          <span class="num">01</span>
+          <div>
+            <h3>Custom software development</h3>
+            <p>Web applications, internal platforms and APIs that integrate with the tools you already use. We deliver in short stages and document everything so your team can carry on.</p>
+            <ul class="caps"><li>Web platforms</li><li>APIs and integrations</li><li>Internal dashboards</li><li>Deployment and support</li></ul>
+          </div>
+        </article>
+        <article class="service" data-reveal>
+          <span class="num">02</span>
+          <div>
+            <h3>Data creation and management</h3>
+            <p>Well-designed databases, clean data and pipelines that can be audited. We bring order to what is scattered across spreadsheets and systems that don’t talk to each other.</p>
+            <ul class="caps"><li>Database modeling</li><li>Source migration</li><li>ETL/ELT pipelines</li><li>Quality and governance</li><li>Datasets and labeling</li></ul>
+          </div>
+        </article>
+        <article class="service" data-reveal>
+          <span class="num">03</span>
+          <div>
+            <h3>Artificial intelligence consulting</h3>
+            <p>We help you decide where AI makes sense and where it doesn’t, test it with your real data and put it into production with clear metrics.</p>
+            <ul class="caps"><li>Use-case assessment</li><li>LLM prototypes</li><li>Document search (RAG)</li><li>Model evaluation</li><li>Training</li></ul>
+          </div>
+        </article>
+        <article class="service" data-reveal>
+          <span class="num">04</span>
+          <div>
+            <h3>Agents and automation</h3>
+            <p>Automated workflows that handle repetitive work, with human checks at the points that change the outcome.</p>
+            <ul class="caps"><li>Multi-step agents</li><li>Evidence synthesis</li><li>Retry and escalation</li><li>Monitoring and traceability</li></ul>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="wrap">
-    <!-- PROBLEMAS -->
-    <section id="problemas">
+  <!-- ESPECIALIDAD Y PORTAFOLIO (resumen) -->
+  <section id="portafolio" class="band-tint">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div>
+          <p class="eyebrow">Specialty</p>
+          <h2>Health and clinical sciences</h2>
+        </div>
+        <p>We carry evidence all the way to a decision: from the clinical question to the summary of findings table, with human review where it changes the outcome.</p>
+      </div>
+      <ol class="chain" aria-label="From question to decision" data-reveal><li>PICO question</li><li>Search</li><li>Screening</li><li>Extraction</li><li>Meta-analysis</li><li>Summary table</li></ol>
+      <div class="cards pf-cards">
+        <a class="card pf-card" href="portafolio.html#portafolio" data-reveal>
+          <div class="pf-thumb" aria-hidden="true"><span class="pico-l pico-p">P</span><span class="pico-l pico-i">I</span><span class="pico-l pico-c">C</span><span class="pico-l pico-o">O</span></div>
+          <div class="pf-body"><span class="id">Featured case</span><h3>Evidence synthesis engine</h3><p>Finds studies, screens them with a model ensemble, extracts PICO, runs the meta-analysis and produces the summary of findings table.</p></div>
+        </a>
+        <a class="card pf-card" href="portafolio.html#umbrales" data-reveal="1">
+          <div class="pf-thumb thr-thumb" aria-hidden="true"><div class="thr-bar"><span class="z0"></span><span class="z1"></span><span class="z2"></span><span class="z3"></span><i></i></div></div>
+          <div class="pf-body"><span class="id">Methodology</span><h3>Effect magnitude thresholds</h3><p>When an effect is trivial, small, moderate or large depending on how important each outcome is. Includes an interactive simulator.</p></div>
+        </a>
+      </div>
+      <a class="btn btn-ghost" href="portafolio.html" data-reveal>See the full portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- PROBLEMAS -->
+  <section id="problemas">
+    <div class="wrap">
       <div class="section-intro" data-reveal>
         <p class="eyebrow">Sound familiar?</p>
         <h2>Problems we solve</h2>
         <p>If any of these looks like what your team is going through, we can help.</p>
       </div>
-      <div class="problems">
+      <div class="pain">
+        <div class="pain-head" aria-hidden="true"><span>Area</span><span>What happens</span><span>What we do</span></div>
         <article class="problem-card" data-reveal><span class="tag">Data</span><h3>Your data is scattered across spreadsheets and systems that don’t talk to each other</h3><p>We design the database, migrate what exists and leave a pipeline that keeps itself up to date.</p></article>
-        <article class="problem-card" data-reveal="1"><span class="tag">AI consulting</span><h3>You want to use AI but don’t know where it makes sense</h3><p>We evaluate use cases with your real data and tell you which ones pay off and which don’t.</p></article>
-        <article class="problem-card" data-reveal="2"><span class="tag">Software</span><h3>You need a system that doesn’t exist on the market</h3><p>We build the platform, API or internal tool your process requires.</p></article>
+        <article class="problem-card" data-reveal><span class="tag">AI consulting</span><h3>You want to use AI but don’t know where it makes sense</h3><p>We evaluate use cases with your real data and tell you which ones pay off and which don’t.</p></article>
+        <article class="problem-card" data-reveal><span class="tag">Software</span><h3>You need a system that doesn’t exist on the market</h3><p>We build the platform, API or internal tool your process requires.</p></article>
         <article class="problem-card" data-reveal><span class="tag">Evaluation</span><h3>You have an AI pilot and don’t know if it works</h3><p>We measure it against a metric agreed in advance, with human validation where it matters.</p></article>
-        <article class="problem-card" data-reveal="1"><span class="tag">Automation</span><h3>Large volumes of documents or evidence need to be reviewed</h3><p>We automate search, screening and synthesis, and work out how much human review is needed.</p></article>
-        <article class="problem-card" data-reveal="2"><span class="tag">Agents</span><h3>An automated agent fails and nobody knows what to do next</h3><p>We design when to retry, when to escalate to a better model and when to hand off to a person.</p></article>
+        <article class="problem-card" data-reveal><span class="tag">Automation</span><h3>Large volumes of documents or evidence need to be reviewed</h3><p>We automate search, screening and synthesis, and work out how much human review is needed.</p></article>
+        <article class="problem-card" data-reveal><span class="tag">Agents</span><h3>An automated agent fails and nobody knows what to do next</h3><p>We design when to retry, when to escalate to a better model and when to hand off to a person.</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios">
-      <div class="section-intro" data-reveal>
-        <p class="eyebrow">Services</p>
-        <h2>What we do</h2>
-        <p>Four service lines that combine to fit each project: hire just one, or a team that covers the whole cycle, from data to decision.</p>
-      </div>
-      <div class="services">
-        <article class="service" data-reveal>
-          <div class="service-head">
-            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
-            <div><span class="num">01</span><h3>Custom software development</h3></div>
-          </div>
-          <p>Web applications, internal platforms and services that integrate with the tools you already use.</p>
-          <ul class="chips"><li>Web platforms</li><li>APIs and integrations</li><li>Internal dashboards</li><li>Deployment and support</li></ul>
-        </article>
-        <article class="service" data-reveal="1">
-          <div class="service-head">
-            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>
-            <div><span class="num">02</span><h3>Data creation and management</h3></div>
-          </div>
-          <p>Well-designed databases, clean and traceable data, and pipelines that can be audited.</p>
-          <ul class="chips"><li>Database modeling</li><li>Source migration</li><li>ETL/ELT pipelines</li><li>Quality and governance</li><li>Datasets and labeling</li></ul>
-        </article>
-        <article class="service" data-reveal>
-          <div class="service-head">
-            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
-            <div><span class="num">03</span><h3>Artificial intelligence consulting</h3></div>
-          </div>
-          <p>We help you decide where to use AI, test it and put it into production with clear metrics.</p>
-          <ul class="chips"><li>Use-case assessment</li><li>LLM prototypes</li><li>Document search (RAG)</li><li>Model evaluation</li><li>Training</li></ul>
-        </article>
-        <article class="service" data-reveal="1">
-          <div class="service-head">
-            <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></span>
-            <div><span class="num">04</span><h3>Agents and automation</h3></div>
-          </div>
-          <p>Automated workflows that handle repetitive work, with human checkpoints in the right places.</p>
-          <ul class="chips"><li>Multi-step agents</li><li>Evidence synthesis</li><li>Retry and escalation</li><li>Monitoring and traceability</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- CÓMO TRABAJAMOS -->
-    <section id="como-trabajamos">
-      <div class="section-intro" data-reveal>
-        <p class="eyebrow">Method</p>
-        <h2>How we work</h2>
+  <!-- CÓMO TRABAJAMOS -->
+  <section id="como-trabajamos" class="sec-line">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div>
+          <p class="eyebrow">Method</p>
+          <h2>How we work</h2>
+        </div>
         <p>We use the same method in client projects as in our research: define success before building, and measure it honestly.</p>
       </div>
       <ol class="process">
-        <li data-reveal><span class="step-num">1</span><h3>Understand and formalize</h3><p>We turn the need into a concrete problem, with its data, constraints and owners.</p><span class="deliv">Deliverable: problem definition</span></li>
-        <li data-reveal="1"><span class="step-num">2</span><h3>Agree on the metric</h3><p>Before writing any code, we set which result counts as success and which as failure.</p><span class="deliv">Deliverable: success criterion</span></li>
-        <li data-reveal="2"><span class="step-num">3</span><h3>Build and measure</h3><p>We deliver in short stages and measure each one against what was agreed.</p><span class="deliv">Deliverable: working releases</span></li>
-        <li data-reveal="3"><span class="step-num">4</span><h3>Operate with traceability</h3><p>We leave the system in production, documented, with a record of every result and decision.</p><span class="deliv">Deliverable: documented system</span></li>
+        <li data-reveal="0"><span class="step-num">01</span><h3>Understand and formalize</h3><p>We turn the need into a concrete problem, with its data, constraints and owners.</p><p class="deliv"><span>Deliverable</span>Problem definition</p></li>
+        <li data-reveal="1"><span class="step-num">02</span><h3>Agree on the metric</h3><p>Before writing any code, we set which result counts as success and which as failure.</p><p class="deliv"><span>Deliverable</span>Success criterion</p></li>
+        <li data-reveal="2"><span class="step-num">03</span><h3>Build and measure</h3><p>We deliver in short stages and measure each one against what was agreed.</p><p class="deliv"><span>Deliverable</span>Working releases</p></li>
+        <li data-reveal="3"><span class="step-num">04</span><h3>Operate with traceability</h3><p>We leave the system in production, documented, with a record of every result and decision.</p><p class="deliv"><span>Deliverable</span>Documented system</p></li>
       </ol>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <!-- INVESTIGACIÓN -->
   <section id="investigacion" class="band-dark">
     <div class="wrap">
-      <div class="section-intro" data-reveal>
-        <p class="eyebrow">Applied research</p>
-        <h2>We test ideas before we sell them</h2>
+      <div class="head-row" data-reveal>
+        <div>
+          <p class="eyebrow">Applied research</p>
+          <h2>We test ideas before we sell them</h2>
+        </div>
         <p>We tackled 16 open problems in AI with predictions sealed before each experiment, and we publish both what worked and what didn’t. What we learn goes into our client projects.</p>
       </div>
       <div class="facts">
-        <div class="fact" data-reveal>
+        <div class="fact" data-reveal="0">
           <b>13%</b>
           <p>That is the chance an agent succeeds when it retries after failing, versus 69% on the first attempt.</p>
           <small>That is why we design escalation, not blind retries. Public METR data, 20 models.</small>
@@ -267,58 +304,27 @@
     </div>
   </section>
 
-  <!-- PORTAFOLIO (resumen) -->
-  <section id="portafolio" class="pf-teaser">
-    <div class="wrap">
-      <div class="section-intro" data-reveal>
-        <p class="eyebrow">Portfolio</p>
-        <h2>Experience in health and clinical sciences</h2>
-        <p>Two examples of how we carry evidence all the way to a decision.</p>
+  <!-- PRINCIPIOS -->
+  <section id="principios">
+    <div class="wrap split">
+      <div class="split-head" data-reveal>
+        <p class="eyebrow">Principles</p>
+        <h2>Why work with us</h2>
+        <p>Four commitments we apply to every project, whether it is software, data or AI.</p>
       </div>
-      <div class="cards pf-cards">
-        <a class="card pf-card" href="portafolio.html#portafolio" data-reveal>
-          <div class="pf-thumb" aria-hidden="true"><span class="pico-l pico-p">P</span><span class="pico-l pico-i">I</span><span class="pico-l pico-c">C</span><span class="pico-l pico-o">O</span></div>
-          <span class="id">Featured case</span><h3>Evidence synthesis engine</h3><p>Finds studies, screens them with a model ensemble, extracts PICO, runs the meta-analysis and produces the summary of findings table.</p>
-        </a>
-        <a class="card pf-card" href="portafolio.html#umbrales" data-reveal="1">
-          <div class="pf-thumb thr-thumb" aria-hidden="true"><span class="z0"></span><span class="z1"></span><span class="z2"></span><span class="z3"></span><i></i></div>
-          <span class="id">Methodology</span><h3>Effect magnitude thresholds</h3><p>When an effect is trivial, small, moderate or large depending on how important each outcome is. Includes an interactive simulator.</p>
-        </a>
+      <div class="principles">
+        <div class="principle" data-reveal="0"><h3>We measure before we promise</h3><p>Every delivery has a metric agreed in advance. We don’t sell demos: we sell results you can verify.</p></div>
+        <div class="principle" data-reveal="1"><h3>We tell you what doesn’t work</h3><p>If AI is not the right tool for your problem, we tell you at the start, not at the end.</p></div>
+        <div class="principle" data-reveal="0"><h3>Everything is on record</h3><p>Data, versions and decisions with full traceability, so they can be audited and your team can carry on.</p></div>
+        <div class="principle" data-reveal="1"><h3>People where it matters</h3><p>We automate the repetitive work and place human review at the points that change the outcome.</p></div>
       </div>
-      <a class="btn btn-ghost" href="portafolio.html" data-reveal>See the full portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- PRINCIPIOS -->
-    <section id="principios">
-      <div class="section-intro" data-reveal>
-        <p class="eyebrow">Principles</p>
-        <h2>Why work with us</h2>
-      </div>
-      <div class="principles">
-        <div class="principle" data-reveal>
-          <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
-          <h3>We measure before we promise</h3><p>Every delivery has a metric agreed in advance. We don’t sell demos: we sell results you can verify.</p>
-        </div>
-        <div class="principle" data-reveal="1">
-          <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 8.5l4 4M14 8.5l-4 4"/></svg></span>
-          <h3>We tell you what doesn’t work</h3><p>If AI is not the right tool for your problem, we tell you at the start, not at the end.</p>
-        </div>
-        <div class="principle" data-reveal="2">
-          <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>
-          <h3>Everything is on record</h3><p>Data, versions and decisions with full traceability, so they can be audited and your team can carry on.</p>
-        </div>
-        <div class="principle" data-reveal="3">
-          <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg></span>
-          <h3>People where it matters</h3><p>We automate the repetitive work and place human review at the points that change the outcome.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <!-- PENDIENTE: reemplazar contacto@tudominio.cl por el correo real de la empresa (aparece 2 veces) -->
-    <section id="contacto">
+  <!-- CONTACTO -->
+  <!-- PENDIENTE: reemplazar contacto@tudominio.cl por el correo real de la empresa (aparece 2 veces) -->
+  <section id="contacto">
+    <div class="wrap">
       <div class="contact-card" data-reveal>
         <div>
           <p class="eyebrow">Contact</p>
@@ -343,8 +349,8 @@
           </ol>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">

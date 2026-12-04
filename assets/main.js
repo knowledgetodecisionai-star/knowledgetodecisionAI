@@ -70,6 +70,7 @@
     const y = scrollY;
     header?.classList.toggle('scrolled', y > 8);
     toTop?.classList.toggle('show', y > 900);
+    if (y < 240) anchorLinks.forEach(l => l.classList.remove('active'));
     if (progress) {
       const max = document.documentElement.scrollHeight - innerHeight;
       progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
@@ -235,7 +236,7 @@
 
   // ----- Foco de luz que sigue al cursor en las tarjetas -----
   if (finePointer) {
-    document.querySelectorAll('.service, .problem-card, .fact, .card, .rule, .stat, .contact-card, .pager a, .principle')
+    document.querySelectorAll('.problem-card, .fact, .card, .rule, .contact-card, .pager a')
       .forEach(el => {
         el.classList.add('spot');
         el.addEventListener('pointermove', e => {
@@ -262,39 +263,19 @@
     });
   }
 
-  // ----- Portada: inclinación 3D, brillo que sigue al mouse y parallax -----
+  // ----- Portada: el diagrama se inclina levemente siguiendo al mouse -----
   const hero = document.querySelector('.home-hero');
   const art = document.querySelector('.hero-visual svg');
-  if (hero && art) {
-    let tiltX = 0, tiltY = 0, scrollShift = 0, raf = 0;
-    const paint = () => {
-      raf = 0;
-      art.style.transform = `translate3d(0, ${scrollShift}px, 0) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-    };
+  if (hero && art && finePointer) {
+    let tiltX = 0, tiltY = 0, raf = 0;
+    const paint = () => { raf = 0; art.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`; };
     const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
-    if (finePointer) {
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        tiltY = px * 10;
-        tiltX = -py * 8;
-        hero.style.setProperty('--gx', `${px * 120}px`);
-        hero.style.setProperty('--gy', `${py * 90}px`);
-        queue();
-      });
-      hero.addEventListener('pointerleave', () => {
-        tiltX = tiltY = 0;
-        hero.style.removeProperty('--gx');
-        hero.style.removeProperty('--gy');
-        queue();
-      });
-    }
-    addEventListener('scroll', () => {
-      const y = scrollY;
-      if (y > hero.offsetHeight) return;
-      scrollShift = y * -0.12;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tiltY = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      tiltX = -((e.clientY - r.top) / r.height - 0.5) * 5;
       queue();
-    }, { passive: true });
+    });
+    hero.addEventListener('pointerleave', () => { tiltX = tiltY = 0; queue(); });
   }
 })();
