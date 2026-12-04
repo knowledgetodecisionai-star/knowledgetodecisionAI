@@ -3,7 +3,7 @@
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
 - `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, problemas, método, investigación, principios, contacto)
-- `portafolio.html` — casos completos: motor de síntesis de evidencia y umbrales de magnitud de efecto (con simulador)
+- `portafolio.html` — casos completos: motor de síntesis de evidencia en salud (`#portafolio`), umbrales de magnitud de efecto con simulador (`#umbrales`) y robot de síntesis de evidencia para educación con pregunta PACO (`#educacion`)
 - `lab/` — informe de investigación «Robot macro-arquitectura»
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
@@ -31,3 +31,14 @@ La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--n
 - Fondo blanco, líneas finas y poco uso de tarjetas. Dos bandas de color separan bloques: `--tint` (especialidad) y `--ink` (investigación y contacto).
 - El titular de la portada va siempre en una línea: su tamaño se calcula según el ancho de la columna (`.hero-head` con `container-type`).
 - Efectos de mouse y scroll en `assets/main.js`; se desactivan con «reducir movimiento».
+
+## Imágenes de los servicios
+Cada servicio de la portada tiene un espacio para imagen: `<figure class="shot">` (proporción 5:3). Hoy contiene una ilustración en SVG. Para usar una imagen real (captura de pantalla o foto):
+
+1. Guarda el archivo en `assets/img/` (ancho recomendado: 1200 px; formato JPG, PNG o WebP).
+2. En `index.html` y `en/index.html`, reemplaza el `<svg>…</svg>` que está dentro de `<figure class="shot">` por `<img src="assets/img/archivo.jpg" alt="Descripción de la imagen">` (en `en/` la ruta es `../assets/img/archivo.jpg`).
+
+La imagen se recorta sola para llenar el espacio.
+
+## Datos de ejemplo
+Las tarjetas del portafolio marcadas con «Datos de ejemplo» muestran cifras ilustrativas, no resultados de un proyecto. Al reemplazarlas por datos reales, quita esa etiqueta. En celular, las tablas del portafolio (`.mini`) se muestran apiladas y usan el atributo `data-label` de cada celda como etiqueta: si agregas una fila, incluye ese atributo.

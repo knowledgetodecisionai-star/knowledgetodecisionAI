@@ -6,7 +6,7 @@
   <title>Portafolio · knowledgetodecisionAI</title>
   <link rel="alternate" hreflang="es" href="portafolio.html">
   <link rel="alternate" hreflang="en" href="en/portafolio.html">
-  <meta name="description" content="Casos de knowledgetodecisionAI en salud y ciencias clínicas: motor de síntesis de evidencia y umbrales de magnitud de efecto.">
+  <meta name="description" content="Casos de knowledgetodecisionAI: motor de síntesis de evidencia y umbrales de magnitud de efecto en salud, y un robot de síntesis de evidencia para educación.">
   <meta name="theme-color" content="#0a1f44">
   <meta property="og:title" content="knowledgetodecisionAI · Del dato a la decisión · Salud y ciencias clínicas">
   <meta property="og:description" content="Software a medida, creación y gestión de datos, y consultoría en IA con resultados medibles.">
@@ -54,9 +54,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Portafolio</span></nav>
       <p class="eyebrow">Portafolio</p>
-      <h1>Experiencia en salud y ciencias clínicas</h1>
-      <p class="lede">Dos ejemplos de cómo llevamos la evidencia hasta la decisión: un sistema que va de la pregunta PICO a la tabla de resumen, y la metodología para juzgar si un efecto importa.</p>
-      <div class="toc"><a href="#portafolio">Motor de síntesis de evidencia</a><a href="#umbrales">Umbrales de magnitud de efecto</a></div>
+      <h1>De la evidencia a la decisión</h1>
+      <p class="lede">Tres ejemplos de cómo llevamos la evidencia hasta la decisión: un motor que va de la pregunta PICO a la tabla de resumen, la metodología para juzgar si un efecto importa, y el mismo motor aplicado a preguntas de educación.</p>
+      <div class="toc"><a href="#portafolio">Motor de síntesis de evidencia</a><a href="#umbrales">Umbrales de magnitud de efecto</a><a href="#educacion">Síntesis de evidencia en educación</a></div>
     </div>
   </div>
 
@@ -108,7 +108,7 @@
             <p class="pl-kicker">Extracción</p>
             <h3>Extraer PICO y resultados</h3>
             <p>De cada estudio incluido se extraen la población, la intervención, el comparador, el desenlace y los datos del efecto, con referencia a la página de origen.</p>
-            <div class="mock"><div class="mock-head"><span>Tabla de extracción</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini"><thead><tr><th>Estudio</th><th class="num">n</th><th>Diseño</th><th class="num">RR</th></tr></thead><tbody><tr><td>Estudio 1</td><td class="num">412</td><td>ECA</td><td class="num">0,78</td></tr><tr><td>Estudio 2</td><td class="num">538</td><td>ECA</td><td class="num">0,91</td></tr><tr><td>Estudio 3</td><td class="num">296</td><td>ECA</td><td class="num">0,70</td></tr><tr><td>Estudio 4</td><td class="num">460</td><td>ECA multicéntrico</td><td class="num">0,88</td></tr></tbody></table></div>
+            <div class="mock"><div class="mock-head"><span>Tabla de extracción</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini"><thead><tr><th>Estudio</th><th class="num">n</th><th>Diseño</th><th class="num">RR</th></tr></thead><tbody><tr><td data-label="Estudio">Estudio 1</td><td class="num" data-label="n">412</td><td data-label="Diseño">ECA</td><td class="num" data-label="RR">0,78</td></tr><tr><td data-label="Estudio">Estudio 2</td><td class="num" data-label="n">538</td><td data-label="Diseño">ECA</td><td class="num" data-label="RR">0,91</td></tr><tr><td data-label="Estudio">Estudio 3</td><td class="num" data-label="n">296</td><td data-label="Diseño">ECA</td><td class="num" data-label="RR">0,70</td></tr><tr><td data-label="Estudio">Estudio 4</td><td class="num" data-label="n">460</td><td data-label="Diseño">ECA multicéntrico</td><td class="num" data-label="RR">0,88</td></tr></tbody></table></div>
           </div>
         </li>
         <li class="pl-step" data-reveal>
@@ -126,7 +126,7 @@
             <p class="pl-kicker">Decisión</p>
             <h3>Generar la tabla de resumen</h3>
             <p>La tabla de resumen de hallazgos reúne efecto relativo, efecto absoluto y certeza de la evidencia (GRADE) en una página lista para decidir. La magnitud de cada efecto se juzga con <a href="#umbrales">umbrales definidos de antemano</a>.</p>
-            <div class="mock"><div class="mock-head"><span>Resumen de hallazgos</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini sof"><thead><tr><th>Desenlace</th><th>Efecto relativo</th><th>Efecto absoluto</th><th>Certeza</th></tr></thead><tbody><tr><td>Hospitalización a 12 meses</td><td>RR 0,82 (0,72–0,93)</td><td>27 menos por 1.000 (de 42 a 11 menos)</td><td><span class="grade g-mod" aria-label="Moderada">⊕⊕⊕◯</span> Moderada</td></tr><tr><td>Eventos adversos graves</td><td>RR 1,04 (0,85–1,27)</td><td>2 más por 1.000 (de 7 menos a 13 más)</td><td><span class="grade g-low" aria-label="Baja">⊕⊕◯◯</span> Baja</td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Beneficio probable en hospitalización, con certeza moderada; sin diferencia clara en eventos adversos.</span></div></div>
+            <div class="mock"><div class="mock-head"><span>Resumen de hallazgos</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini sof"><thead><tr><th>Desenlace</th><th>Efecto relativo</th><th>Efecto absoluto</th><th>Certeza</th></tr></thead><tbody><tr><td data-label="Desenlace">Hospitalización a 12 meses</td><td data-label="Efecto relativo">RR 0,82 (0,72–0,93)</td><td data-label="Efecto absoluto">27 menos por 1.000 (de 42 a 11 menos)</td><td data-label="Certeza"><span class="grade g-mod" aria-label="Moderada">⊕⊕⊕◯</span> Moderada</td></tr><tr><td data-label="Desenlace">Eventos adversos graves</td><td data-label="Efecto relativo">RR 1,04 (0,85–1,27)</td><td data-label="Efecto absoluto">2 más por 1.000 (de 7 menos a 13 más)</td><td data-label="Certeza"><span class="grade g-low" aria-label="Baja">⊕⊕◯◯</span> Baja</td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Beneficio probable en hospitalización, con certeza moderada; sin diferencia clara en eventos adversos.</span></div></div>
           </div>
         </li>
       </ol>
@@ -169,6 +169,72 @@
       </div>
     </div>
   </section>
+
+  <!-- EDUCACIÓN -->
+  <section id="educacion" class="portfolio">
+    <div class="wrap pf-grid flip">
+      <div class="pf-intro">
+        <div class="pf-sticky" data-reveal>
+          <p class="eyebrow">Portafolio · Caso de uso en educación</p>
+          <h2>Robot de síntesis de evidencia para educación</h2>
+          <p class="pf-lede">El mismo motor, aplicado a preguntas de política y práctica educativa. Parte de una pregunta de investigación, hace la búsqueda sistemática, extrae los estudios y sus desenlaces, y analiza las variables de resultado para mostrar qué funciona, para quién y con cuánta certeza.</p>
+          <p class="paco-title">La pregunta se formula en formato PACO</p>
+          <ul class="paco"><li><span class="pico-l pico-p">P</span><div><b>Población</b><span>A quién se estudia: estudiantes, docentes o escuelas.</span></div></li><li><span class="pico-l pico-i">A</span><div><b>Acción o intervención</b><span>Qué se hace: un programa, una práctica o una política.</span></div></li><li><span class="pico-l pico-c">C</span><div><b>Comparador</b><span>Contra qué se compara: la enseñanza habitual u otra alternativa.</span></div></li><li><span class="pico-l pico-o">O</span><div><b>Desenlace</b><span>Qué resultado importa: aprendizaje, asistencia o permanencia.</span></div></li></ul>
+          <ul class="chips"><li>Educación</li><li>Búsqueda sistemática</li><li>Tamaño de efecto</li><li>Análisis de moderadores</li><li>Política educativa</li></ul>
+          <a class="btn btn-primary" href="index.html#contacto">Quiero algo así para educación
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <ol class="pipeline">
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">1</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Pregunta</p>
+            <h3>Formular la pregunta de investigación</h3>
+            <p>Definimos con el equipo la pregunta que hay que responder, en formato PACO. Esa estructura guía la búsqueda, los criterios de inclusión y la extracción.</p>
+            <div class="mock"><div class="mock-head"><span>Pregunta estructurada</span><span class="mock-tag">Datos de ejemplo</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p">P</span><div><small>Población</small><b>Estudiantes de 3.º a 6.º básico con rezago en lectura</b></div></div><div class="pico-row"><span class="pico-l pico-i">A</span><div><small>Acción</small><b>Tutorías en grupos pequeños</b></div></div><div class="pico-row"><span class="pico-l pico-c">C</span><div><small>Comparador</small><b>Enseñanza habitual</b></div></div><div class="pico-row"><span class="pico-l pico-o">O</span><div><small>Desenlace</small><b>Comprensión lectora al final del año</b></div></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">2</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Búsqueda</p>
+            <h3>Buscar de forma sistemática</h3>
+            <p>El robot traduce la pregunta en estrategias de búsqueda, consulta las bases de datos de educación, elimina duplicados y criba los registros con los criterios de inclusión.</p>
+            <div class="mock"><div class="mock-head"><span>Búsqueda y selección</span><span class="mock-tag">Datos de ejemplo</span></div><code class="query">(tutoría OR tutoring) AND ("comprensión lectora" OR "reading comprehension") AND (primaria OR "elementary school")</code><p class="src-row"><span>Fuentes</span>ERIC · Scopus · SciELO · Web of Science</p><div class="funnel"><div class="f-row"><div class="f-bar" style="--w:100%"></div><span>Registros identificados</span><b>2.164</b></div><div class="f-row"><div class="f-bar" style="--w:80%"></div><span>Sin duplicados</span><b>1.731</b></div><div class="f-row"><div class="f-bar" style="--w:14%"></div><span>Lectura a texto completo</span><b>96</b></div><div class="f-row"><div class="f-bar" style="--w:6%"></div><span>Estudios incluidos</span><b>14</b></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">3</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Extracción</p>
+            <h3>Extraer estudios y desenlaces</h3>
+            <p>De cada estudio se extraen el contexto, el diseño, la intervención y cada desenlace medido, con el instrumento usado y la página de origen.</p>
+            <div class="mock"><div class="mock-head"><span>Tabla de extracción</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini"><thead><tr><th>Estudio</th><th class="num">n</th><th>Diseño</th><th>Desenlace e instrumento</th><th class="num">g</th></tr></thead><tbody><tr><td class="nw" data-label="Estudio">Estudio 1</td><td class="num" data-label="n">240</td><td data-label="Diseño">ECA</td><td data-label="Desenlace e instrumento">Comprensión · prueba estandarizada</td><td class="num" data-label="g">0,31</td></tr><tr><td class="nw" data-label="Estudio">Estudio 2</td><td class="num" data-label="n">412</td><td data-label="Diseño">ECA por escuelas</td><td data-label="Desenlace e instrumento">Comprensión · prueba nacional</td><td class="num" data-label="g">0,22</td></tr><tr><td class="nw" data-label="Estudio">Estudio 3</td><td class="num" data-label="n">156</td><td data-label="Diseño">Cuasiexperimental</td><td data-label="Desenlace e instrumento">Fluidez · palabras por minuto</td><td class="num" data-label="g">0,41</td></tr><tr><td class="nw" data-label="Estudio">Estudio 4</td><td class="num" data-label="n">318</td><td data-label="Diseño">ECA</td><td data-label="Desenlace e instrumento">Vocabulario · prueba del estudio</td><td class="num" data-label="g">0,10</td></tr></tbody></table><p class="mock-note">ECA: ensayo controlado aleatorizado. g: diferencia de medias estandarizada (g de Hedges).</p></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">4</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Análisis</p>
+            <h3>Analizar las variables de resultado</h3>
+            <p>Los efectos se llevan a una escala común y se combinan por desenlace. Después se analiza qué condiciones cambian el resultado: duración, tamaño del grupo o nivel educativo.</p>
+            <div class="mock"><div class="mock-head"><span>Efecto por desenlace</span><span class="mock-tag">Datos de ejemplo</span></div><svg class="forest" viewBox="0 0 400 182" role="img" aria-label="Gráfico de ejemplo con el efecto combinado de las tutorías en cuatro desenlaces de lectura"><text class="fp-ax" x="196.0" y="12">Favorece la intervención →</text><line class="fp-null" x1="190.0" y1="20" x2="190.0" y2="142"/><line class="fp-axis" x1="158.0" y1="142" x2="286.0" y2="142"/><text class="fp-lbl" x="0" y="40">Comprensión lectora</text><line class="fp-ci" x1="215.6" y1="36" x2="254.0" y2="36"/><polygon class="fp-dia" points="215.6,36 234.8,30 254.0,36 234.8,42"/><text class="fp-val" x="400" y="40" text-anchor="end">0,28 (0,16 a 0,40)</text><text class="fp-lbl" x="0" y="68">Fluidez lectora</text><line class="fp-ci" x1="220.4" y1="64" x2="271.6" y2="64"/><polygon class="fp-dia" points="220.4,64 246.0,58 271.6,64 246.0,70"/><text class="fp-val" x="400" y="68" text-anchor="end">0,35 (0,19 a 0,51)</text><text class="fp-lbl" x="0" y="96">Vocabulario</text><line class="fp-ci" x1="186.8" y1="92" x2="231.6" y2="92"/><polygon class="fp-dia" points="186.8,92 209.2,86 231.6,92 209.2,98"/><text class="fp-val" x="400" y="96" text-anchor="end">0,12 (−0,02 a 0,26)</text><text class="fp-lbl" x="0" y="124">Motivación lectora</text><line class="fp-ci" x1="174.0" y1="120" x2="231.6" y2="120"/><polygon class="fp-dia" points="174.0,120 202.8,114 231.6,120 202.8,126"/><text class="fp-val" x="400" y="124" text-anchor="end">0,08 (−0,10 a 0,26)</text><line class="fp-tick" x1="190.0" y1="142" x2="190.0" y2="146"/><text class="fp-ax" x="190.0" y="158" text-anchor="middle">0</text><line class="fp-tick" x1="222.0" y1="142" x2="222.0" y2="146"/><text class="fp-ax" x="222.0" y="158" text-anchor="middle">0,2</text><line class="fp-tick" x1="254.0" y1="142" x2="254.0" y2="146"/><text class="fp-ax" x="254.0" y="158" text-anchor="middle">0,4</text><text class="fp-ax" x="222.0" y="176" text-anchor="middle">Diferencia de medias estandarizada (g)</text></svg><p class="mock-note">Modelo de efectos aleatorios. Los rombos muestran el efecto combinado y su intervalo de confianza.</p><p class="mock-sub">Qué cambia el efecto en comprensión lectora</p><table class="mini sof"><thead><tr><th>Variable</th><th>Subgrupo</th><th class="num">g</th></tr></thead><tbody><tr><td data-label="Variable">Duración</td><td data-label="Subgrupo">20 semanas o más</td><td class="num" data-label="g">0,34</td></tr><tr><td data-label="Variable"></td><td data-label="Subgrupo">Menos de 20 semanas</td><td class="num" data-label="g">0,19</td></tr><tr><td data-label="Variable">Tamaño del grupo</td><td data-label="Subgrupo">Hasta 4 estudiantes</td><td class="num" data-label="g">0,33</td></tr><tr><td data-label="Variable"></td><td data-label="Subgrupo">5 o más estudiantes</td><td class="num" data-label="g">0,21</td></tr></tbody></table></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">5</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Decisión</p>
+            <h3>Resumir para decidir</h3>
+            <p>Una tabla reúne el efecto, la cantidad de estudios y la certeza de cada desenlace, en una página lista para equipos directivos y diseñadores de política.</p>
+            <div class="mock"><div class="mock-head"><span>Resumen de hallazgos</span><span class="mock-tag">Datos de ejemplo</span></div><table class="mini sof"><thead><tr><th>Desenlace</th><th>Efecto (g)</th><th class="num">Estudios</th><th>Certeza</th></tr></thead><tbody><tr><td data-label="Desenlace">Comprensión lectora</td><td data-label="Efecto (g)">0,28 (0,16 a 0,40)</td><td class="num" data-label="Estudios">14</td><td data-label="Certeza"><span class="badge b-ok">Moderada</span></td></tr><tr><td data-label="Desenlace">Fluidez lectora</td><td data-label="Efecto (g)">0,35 (0,19 a 0,51)</td><td class="num" data-label="Estudios">9</td><td data-label="Certeza"><span class="badge b-ok">Moderada</span></td></tr><tr><td data-label="Desenlace">Vocabulario</td><td data-label="Efecto (g)">0,12 (−0,02 a 0,26)</td><td class="num" data-label="Estudios">7</td><td data-label="Certeza"><span class="badge b-weak">Baja</span></td></tr><tr><td data-label="Desenlace">Motivación lectora</td><td data-label="Efecto (g)">0,08 (−0,10 a 0,26)</td><td class="num" data-label="Estudios">5</td><td data-label="Certeza"><span class="badge b-weak">Baja</span></td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Las tutorías en grupos pequeños mejoran la comprensión y la fluidez lectora, con certeza moderada. El efecto es mayor en programas de 20 semanas o más.</span></div></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- /EDUCACIÓN -->
 
   <section class="pf-cta">
     <div class="wrap">

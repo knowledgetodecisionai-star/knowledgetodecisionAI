@@ -209,22 +209,23 @@
     drawZones(); update();
   }
 
-  // ----- Portafolio: línea vertical que se llena y paso activo -----
-  const pipeline = document.querySelector('.pipeline');
-  if (pipeline) {
-    const steps = [...pipeline.querySelectorAll('.pl-step')];
+  // ----- Portafolio: línea vertical que se llena y paso activo (uno o más flujos por página) -----
+  const pipelines = [...document.querySelectorAll('.pipeline')].map(el => ({ el, steps: [...el.querySelectorAll('.pl-step')] }));
+  if (pipelines.length) {
     let ticking = false;
     const update = () => {
       ticking = false;
-      const r = pipeline.getBoundingClientRect();
       const mid = innerHeight * 0.55;
-      const p = Math.min(Math.max((mid - r.top) / r.height, 0), 1);
-      pipeline.style.setProperty('--p', p.toFixed(4));
-      let active = -1;
-      steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) active = i; });
-      steps.forEach((s, i) => {
-        s.classList.toggle('active', i === active);
-        s.classList.toggle('done', i < active);
+      pipelines.forEach(({ el, steps }) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--p', Math.min(Math.max((mid - r.top) / r.height, 0), 1).toFixed(4));
+        let active = -1;
+        steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) active = i; });
+        if (r.bottom < mid) active = steps.length; // flujo ya recorrido: todos los pasos quedan hechos
+        steps.forEach((s, i) => {
+          s.classList.toggle('active', i === active);
+          s.classList.toggle('done', i < active);
+        });
       });
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

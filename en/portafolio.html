@@ -6,7 +6,7 @@
   <title>Portfolio · knowledgetodecisionAI</title>
   <link rel="alternate" hreflang="es" href="../portafolio.html">
   <link rel="alternate" hreflang="en" href="portafolio.html">
-  <meta name="description" content="knowledgetodecisionAI case studies in health and clinical sciences: an evidence synthesis engine and effect magnitude thresholds.">
+  <meta name="description" content="knowledgetodecisionAI case studies: an evidence synthesis engine and effect magnitude thresholds in health, and an evidence synthesis robot for education.">
   <meta name="theme-color" content="#0a1f44">
   <meta property="og:title" content="knowledgetodecisionAI · From data to decision">
   <meta property="og:description" content="Custom software, data creation and management, and AI consulting with measurable results.">
@@ -54,9 +54,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Portfolio</span></nav>
       <p class="eyebrow">Portfolio</p>
-      <h1>Experience in health and clinical sciences</h1>
-      <p class="lede">Two examples of how we carry evidence all the way to a decision: a system that goes from the PICO question to the summary table, and the method for judging whether an effect matters.</p>
-      <div class="toc"><a href="#portafolio">Evidence synthesis engine</a><a href="#umbrales">Effect magnitude thresholds</a></div>
+      <h1>From evidence to decision</h1>
+      <p class="lede">Three examples of how we carry evidence all the way to a decision: an engine that goes from the PICO question to the summary table, the method for judging whether an effect matters, and the same engine applied to questions in education.</p>
+      <div class="toc"><a href="#portafolio">Evidence synthesis engine</a><a href="#umbrales">Effect magnitude thresholds</a><a href="#educacion">Evidence synthesis in education</a></div>
     </div>
   </div>
 
@@ -108,7 +108,7 @@
             <p class="pl-kicker">Extraction</p>
             <h3>Extract PICO and results</h3>
             <p>From each included study we extract the population, intervention, comparator, outcome and effect data, with a reference to the source page.</p>
-            <div class="mock"><div class="mock-head"><span>Extraction table</span><span class="mock-tag">Sample data</span></div><table class="mini"><thead><tr><th>Study</th><th class="num">n</th><th>Design</th><th class="num">RR</th></tr></thead><tbody><tr><td>Study 1</td><td class="num">412</td><td>RCT</td><td class="num">0.78</td></tr><tr><td>Study 2</td><td class="num">538</td><td>RCT</td><td class="num">0.91</td></tr><tr><td>Study 3</td><td class="num">296</td><td>RCT</td><td class="num">0.70</td></tr><tr><td>Study 4</td><td class="num">460</td><td>Multicenter RCT</td><td class="num">0.88</td></tr></tbody></table></div>
+            <div class="mock"><div class="mock-head"><span>Extraction table</span><span class="mock-tag">Sample data</span></div><table class="mini"><thead><tr><th>Study</th><th class="num">n</th><th>Design</th><th class="num">RR</th></tr></thead><tbody><tr><td data-label="Study">Study 1</td><td class="num" data-label="n">412</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.78</td></tr><tr><td data-label="Study">Study 2</td><td class="num" data-label="n">538</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.91</td></tr><tr><td data-label="Study">Study 3</td><td class="num" data-label="n">296</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.70</td></tr><tr><td data-label="Study">Study 4</td><td class="num" data-label="n">460</td><td data-label="Design">Multicenter RCT</td><td class="num" data-label="RR">0.88</td></tr></tbody></table></div>
           </div>
         </li>
         <li class="pl-step" data-reveal>
@@ -126,7 +126,7 @@
             <p class="pl-kicker">Decision</p>
             <h3>Generate the summary table</h3>
             <p>The summary of findings table brings together relative effect, absolute effect and certainty of evidence (GRADE) on one page, ready for decision-making. The magnitude of each effect is judged against <a href="#umbrales">thresholds set in advance</a>.</p>
-            <div class="mock"><div class="mock-head"><span>Summary of findings</span><span class="mock-tag">Sample data</span></div><table class="mini sof"><thead><tr><th>Outcome</th><th>Relative effect</th><th>Absolute effect</th><th>Certainty</th></tr></thead><tbody><tr><td>Hospitalization at 12 months</td><td>RR 0.82 (0.72–0.93)</td><td>27 fewer per 1,000 (42 to 11 fewer)</td><td><span class="grade g-mod" aria-label="Moderate">⊕⊕⊕◯</span> Moderate</td></tr><tr><td>Serious adverse events</td><td>RR 1.04 (0.85–1.27)</td><td>2 more per 1,000 (7 fewer to 13 more)</td><td><span class="grade g-low" aria-label="Low">⊕⊕◯◯</span> Low</td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Probable benefit on hospitalization, with moderate certainty; no clear difference in adverse events.</span></div></div>
+            <div class="mock"><div class="mock-head"><span>Summary of findings</span><span class="mock-tag">Sample data</span></div><table class="mini sof"><thead><tr><th>Outcome</th><th>Relative effect</th><th>Absolute effect</th><th>Certainty</th></tr></thead><tbody><tr><td data-label="Outcome">Hospitalization at 12 months</td><td data-label="Relative effect">RR 0.82 (0.72–0.93)</td><td data-label="Absolute effect">27 fewer per 1,000 (42 to 11 fewer)</td><td data-label="Certainty"><span class="grade g-mod" aria-label="Moderate">⊕⊕⊕◯</span> Moderate</td></tr><tr><td data-label="Outcome">Serious adverse events</td><td data-label="Relative effect">RR 1.04 (0.85–1.27)</td><td data-label="Absolute effect">2 more per 1,000 (7 fewer to 13 more)</td><td data-label="Certainty"><span class="grade g-low" aria-label="Low">⊕⊕◯◯</span> Low</td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Probable benefit on hospitalization, with moderate certainty; no clear difference in adverse events.</span></div></div>
           </div>
         </li>
       </ol>
@@ -169,6 +169,72 @@
       </div>
     </div>
   </section>
+
+  <!-- EDUCACIÓN -->
+  <section id="educacion" class="portfolio">
+    <div class="wrap pf-grid flip">
+      <div class="pf-intro">
+        <div class="pf-sticky" data-reveal>
+          <p class="eyebrow">Portfolio · Use case in education</p>
+          <h2>Evidence synthesis robot for education</h2>
+          <p class="pf-lede">The same engine, applied to questions of education policy and practice. It starts from a research question, runs the systematic search, extracts the studies and their outcomes, and analyzes the outcome variables to show what works, for whom and with how much certainty.</p>
+          <p class="paco-title">The question is framed in PACO format</p>
+          <ul class="paco"><li><span class="pico-l pico-p">P</span><div><b>Population</b><span>Who is studied: students, teachers or schools.</span></div></li><li><span class="pico-l pico-i">A</span><div><b>Action or intervention</b><span>What is done: a program, a practice or a policy.</span></div></li><li><span class="pico-l pico-c">C</span><div><b>Comparator</b><span>What it is compared with: usual teaching or another alternative.</span></div></li><li><span class="pico-l pico-o">O</span><div><b>Outcome</b><span>Which result matters: learning, attendance or retention.</span></div></li></ul>
+          <ul class="chips"><li>Education</li><li>Systematic search</li><li>Effect size</li><li>Moderator analysis</li><li>Education policy</li></ul>
+          <a class="btn btn-primary" href="index.html#contacto">I want something like this for education
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <ol class="pipeline">
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">1</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Question</p>
+            <h3>Frame the research question</h3>
+            <p>With the team, we define the question to be answered in PACO format. That structure guides the search, the inclusion criteria and the extraction.</p>
+            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p">P</span><div><small>Population</small><b>Students in grades 3 to 6 who are behind in reading</b></div></div><div class="pico-row"><span class="pico-l pico-i">A</span><div><small>Action</small><b>Small-group tutoring</b></div></div><div class="pico-row"><span class="pico-l pico-c">C</span><div><small>Comparator</small><b>Usual teaching</b></div></div><div class="pico-row"><span class="pico-l pico-o">O</span><div><small>Outcome</small><b>Reading comprehension at the end of the year</b></div></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">2</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Search</p>
+            <h3>Search systematically</h3>
+            <p>The robot turns the question into search strategies, queries the education databases, removes duplicates and screens the records against the inclusion criteria.</p>
+            <div class="mock"><div class="mock-head"><span>Search and selection</span><span class="mock-tag">Sample data</span></div><code class="query">(tutoring) AND ("reading comprehension") AND ("elementary school" OR "primary school")</code><p class="src-row"><span>Sources</span>ERIC · Scopus · SciELO · Web of Science</p><div class="funnel"><div class="f-row"><div class="f-bar" style="--w:100%"></div><span>Records identified</span><b>2,164</b></div><div class="f-row"><div class="f-bar" style="--w:80%"></div><span>After deduplication</span><b>1,731</b></div><div class="f-row"><div class="f-bar" style="--w:14%"></div><span>Full-text review</span><b>96</b></div><div class="f-row"><div class="f-bar" style="--w:6%"></div><span>Studies included</span><b>14</b></div></div></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">3</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Extraction</p>
+            <h3>Extract studies and outcomes</h3>
+            <p>From each study we extract the context, the design, the intervention and every outcome measured, with the instrument used and the source page.</p>
+            <div class="mock"><div class="mock-head"><span>Extraction table</span><span class="mock-tag">Sample data</span></div><table class="mini"><thead><tr><th>Study</th><th class="num">n</th><th>Design</th><th>Outcome and instrument</th><th class="num">g</th></tr></thead><tbody><tr><td class="nw" data-label="Study">Study 1</td><td class="num" data-label="n">240</td><td data-label="Design">RCT</td><td data-label="Outcome and instrument">Comprehension · standardized test</td><td class="num" data-label="g">0.31</td></tr><tr><td class="nw" data-label="Study">Study 2</td><td class="num" data-label="n">412</td><td data-label="Design">Cluster RCT</td><td data-label="Outcome and instrument">Comprehension · national test</td><td class="num" data-label="g">0.22</td></tr><tr><td class="nw" data-label="Study">Study 3</td><td class="num" data-label="n">156</td><td data-label="Design">Quasi-experimental</td><td data-label="Outcome and instrument">Fluency · words per minute</td><td class="num" data-label="g">0.41</td></tr><tr><td class="nw" data-label="Study">Study 4</td><td class="num" data-label="n">318</td><td data-label="Design">RCT</td><td data-label="Outcome and instrument">Vocabulary · study-designed test</td><td class="num" data-label="g">0.10</td></tr></tbody></table><p class="mock-note">RCT: randomized controlled trial. g: standardized mean difference (Hedges’ g).</p></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">4</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Analysis</p>
+            <h3>Analyze the outcome variables</h3>
+            <p>Effects are put on a common scale and pooled by outcome. Then we analyze which conditions change the result: duration, group size or grade level.</p>
+            <div class="mock"><div class="mock-head"><span>Effect by outcome</span><span class="mock-tag">Sample data</span></div><svg class="forest" viewBox="0 0 400 182" role="img" aria-label="Sample chart with the pooled effect of tutoring on four reading outcomes"><text class="fp-ax" x="196.0" y="12">Favors the intervention →</text><line class="fp-null" x1="190.0" y1="20" x2="190.0" y2="142"/><line class="fp-axis" x1="158.0" y1="142" x2="286.0" y2="142"/><text class="fp-lbl" x="0" y="40">Reading comprehension</text><line class="fp-ci" x1="215.6" y1="36" x2="254.0" y2="36"/><polygon class="fp-dia" points="215.6,36 234.8,30 254.0,36 234.8,42"/><text class="fp-val" x="400" y="40" text-anchor="end">0.28 (0.16 to 0.40)</text><text class="fp-lbl" x="0" y="68">Reading fluency</text><line class="fp-ci" x1="220.4" y1="64" x2="271.6" y2="64"/><polygon class="fp-dia" points="220.4,64 246.0,58 271.6,64 246.0,70"/><text class="fp-val" x="400" y="68" text-anchor="end">0.35 (0.19 to 0.51)</text><text class="fp-lbl" x="0" y="96">Vocabulary</text><line class="fp-ci" x1="186.8" y1="92" x2="231.6" y2="92"/><polygon class="fp-dia" points="186.8,92 209.2,86 231.6,92 209.2,98"/><text class="fp-val" x="400" y="96" text-anchor="end">0.12 (−0.02 to 0.26)</text><text class="fp-lbl" x="0" y="124">Reading motivation</text><line class="fp-ci" x1="174.0" y1="120" x2="231.6" y2="120"/><polygon class="fp-dia" points="174.0,120 202.8,114 231.6,120 202.8,126"/><text class="fp-val" x="400" y="124" text-anchor="end">0.08 (−0.10 to 0.26)</text><line class="fp-tick" x1="190.0" y1="142" x2="190.0" y2="146"/><text class="fp-ax" x="190.0" y="158" text-anchor="middle">0</text><line class="fp-tick" x1="222.0" y1="142" x2="222.0" y2="146"/><text class="fp-ax" x="222.0" y="158" text-anchor="middle">0.2</text><line class="fp-tick" x1="254.0" y1="142" x2="254.0" y2="146"/><text class="fp-ax" x="254.0" y="158" text-anchor="middle">0.4</text><text class="fp-ax" x="222.0" y="176" text-anchor="middle">Standardized mean difference (g)</text></svg><p class="mock-note">Random-effects model. Diamonds show the pooled effect and its confidence interval.</p><p class="mock-sub">What changes the effect on reading comprehension</p><table class="mini sof"><thead><tr><th>Variable</th><th>Subgroup</th><th class="num">g</th></tr></thead><tbody><tr><td data-label="Variable">Duration</td><td data-label="Subgroup">20 weeks or more</td><td class="num" data-label="g">0.34</td></tr><tr><td data-label="Variable"></td><td data-label="Subgroup">Fewer than 20 weeks</td><td class="num" data-label="g">0.19</td></tr><tr><td data-label="Variable">Group size</td><td data-label="Subgroup">Up to 4 students</td><td class="num" data-label="g">0.33</td></tr><tr><td data-label="Variable"></td><td data-label="Subgroup">5 or more students</td><td class="num" data-label="g">0.21</td></tr></tbody></table></div>
+          </div>
+        </li>
+        <li class="pl-step" data-reveal>
+          <span class="pl-num">5</span>
+          <div class="pl-body">
+            <p class="pl-kicker">Decision</p>
+            <h3>Summarize to decide</h3>
+            <p>One table brings together the effect, the number of studies and the certainty for each outcome, on a single page ready for school leaders and policy designers.</p>
+            <div class="mock"><div class="mock-head"><span>Summary of findings</span><span class="mock-tag">Sample data</span></div><table class="mini sof"><thead><tr><th>Outcome</th><th>Effect (g)</th><th class="num">Studies</th><th>Certainty</th></tr></thead><tbody><tr><td data-label="Outcome">Reading comprehension</td><td data-label="Effect (g)">0.28 (0.16 to 0.40)</td><td class="num" data-label="Studies">14</td><td data-label="Certainty"><span class="badge b-ok">Moderate</span></td></tr><tr><td data-label="Outcome">Reading fluency</td><td data-label="Effect (g)">0.35 (0.19 to 0.51)</td><td class="num" data-label="Studies">9</td><td data-label="Certainty"><span class="badge b-ok">Moderate</span></td></tr><tr><td data-label="Outcome">Vocabulary</td><td data-label="Effect (g)">0.12 (−0.02 to 0.26)</td><td class="num" data-label="Studies">7</td><td data-label="Certainty"><span class="badge b-weak">Low</span></td></tr><tr><td data-label="Outcome">Reading motivation</td><td data-label="Effect (g)">0.08 (−0.10 to 0.26)</td><td class="num" data-label="Studies">5</td><td data-label="Certainty"><span class="badge b-weak">Low</span></td></tr></tbody></table><div class="decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Small-group tutoring improves reading comprehension and fluency, with moderate certainty. The effect is larger in programs of 20 weeks or more.</span></div></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- /EDUCACIÓN -->
 
   <section class="pf-cta">
     <div class="wrap">
