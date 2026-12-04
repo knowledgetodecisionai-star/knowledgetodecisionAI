@@ -17,8 +17,8 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 ## Publicar en GitHub Pages
 Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
 
-## Pendiente
-- Correo de contacto real en `index.html` (buscar `contacto@tudominio.cl`).
+## Correo de contacto
+`knowledgetodecision.ai@gmail.com`. Aparece dos veces en `index.html` y dos en `en/index.html` (botón «Escríbenos» y «Copiar correo»); para cambiarlo, búscalo y reemplázalo en ambos archivos.
 
 ## Idiomas
 Cada página en español tiene su par en `en/` con la misma ruta. Al editar un texto, actualiza ambas versiones. El botón ES/EN de la cabecera enlaza a la página equivalente.
