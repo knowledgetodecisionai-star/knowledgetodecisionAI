@@ -949,3 +949,163 @@ a.card:hover::after { transform: translateX(4px); }
   .hero-visual svg, .magnetic { transform: none !important; }
   * { transition-duration: 0s !important; }
 }
+
+/* =========================================================
+   Vidrio (glass)
+   Superficies translúcidas que desenfocan lo que tienen detrás, al estilo de macOS.
+   Receta: relleno translúcido + desenfoque + borde claro + línea fina exterior + sombra suave.
+   El vidrio solo se nota con color detrás: por eso las zonas con vidrio llevan un
+   resplandor suave (--glow-a turquesa, --glow-b azul). No usar sobre fondo blanco liso.
+   ========================================================= */
+:root {
+  --glass-base: #ffffff;
+  --glass-alpha: 48%;
+  --glass-alpha-strong: 82%;
+  --glass-alpha-bar: 72%;
+  --glass: color-mix(in srgb, var(--glass-base) var(--glass-alpha), transparent);
+  --glass-strong: color-mix(in srgb, var(--glass-base) var(--glass-alpha-strong), transparent);
+  --glass-bar: color-mix(in srgb, var(--glass-base) var(--glass-alpha-bar), transparent);
+  --glass-line: rgba(255, 255, 255, .85);
+  --glass-edge: rgba(13, 35, 72, .10);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .95);
+  --glass-shadow: 0 0 0 1px var(--glass-edge), 0 1px 2px rgba(10, 31, 68, .05), 0 20px 40px -22px rgba(10, 31, 68, .30);
+  --glass-blur: saturate(180%) blur(22px);
+  --glow-a: color-mix(in srgb, var(--turquoise-400) 32%, transparent);
+  --glow-b: color-mix(in srgb, var(--navy-400) 30%, transparent);
+  /* Vidrio sobre fondo azul marino (banda de investigación y contacto) */
+  --glass-ink: rgba(255, 255, 255, .07);
+  --glass-ink-line: rgba(255, 255, 255, .16);
+  --glass-ink-hi: inset 0 1px 0 rgba(255, 255, 255, .18);
+  --glow-ink-a: color-mix(in srgb, var(--turquoise-400) 26%, transparent);
+  --glow-ink-b: color-mix(in srgb, var(--navy-400) 38%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-base: #1d3761; --glass-alpha: 40%; --glass-alpha-strong: 74%; --glass-alpha-bar: 58%;
+    --glass-line: rgba(255, 255, 255, .11); --glass-edge: rgba(0, 0, 0, .5);
+    --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .14);
+    --glass-shadow: 0 0 0 1px var(--glass-edge), 0 20px 40px -22px rgba(0, 0, 0, .8);
+    --glow-a: color-mix(in srgb, var(--turquoise-400) 18%, transparent);
+    --glow-b: color-mix(in srgb, var(--navy-400) 30%, transparent);
+  }
+}
+:root[data-theme="dark"] {
+  --glass-base: #1d3761; --glass-alpha: 40%; --glass-alpha-strong: 74%; --glass-alpha-bar: 58%;
+  --glass-line: rgba(255, 255, 255, .11); --glass-edge: rgba(0, 0, 0, .5);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .14);
+  --glass-shadow: 0 0 0 1px var(--glass-edge), 0 20px 40px -22px rgba(0, 0, 0, .8);
+  --glow-a: color-mix(in srgb, var(--turquoise-400) 18%, transparent);
+  --glow-b: color-mix(in srgb, var(--navy-400) 30%, transparent);
+}
+
+/* Superficies de vidrio sobre fondo claro */
+.header-inner::before, .to-top, .hero-visual, .band-tint .pf-card, .thr .thr-demo {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-hi), var(--glass-shadow);
+}
+
+/* ---------- Cabecera: barra flotante ---------- */
+.site-header { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; pointer-events: none; }
+.header-inner { position: relative; isolation: isolate; pointer-events: auto; width: calc(100% - 24px); max-width: calc(var(--maxw) - 24px); height: 54px; margin-top: 8px; padding: 0 9px 0 16px; border-radius: 999px; }
+/* El vidrio va en un pseudo-elemento para que el menú del celular pueda desenfocar la página por su cuenta */
+.header-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--glass-bar); }
+/* Sobre la banda azul la barra se oscurece un poco: los enlaces usan el color del texto para no perder contraste */
+.nav a { color: color-mix(in srgb, var(--text) 76%, transparent); }
+.icon-btn { border-color: var(--glass-edge); background: color-mix(in srgb, var(--glass-base) 34%, transparent); }
+.to-top { color: var(--text); }
+@media (max-width: 1080px) {
+  .nav {
+    top: calc(var(--header-h) + 2px); left: 12px; right: 12px; padding: 6px 20px 20px;
+    background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-line); border-radius: 26px; box-shadow: var(--glass-hi), var(--glass-shadow);
+  }
+  .nav a { border-bottom-color: var(--glass-edge); }
+}
+@media (max-width: 560px) {
+  .header-inner { width: calc(100% - 16px); height: 50px; margin-top: 9px; padding: 0 7px 0 12px; }
+  .nav { left: 8px; right: 8px; }
+}
+
+/* ---------- Portada: el diagrama es un panel de vidrio sobre un resplandor ---------- */
+.hero-grid { position: relative; isolation: isolate; }
+.hero-grid::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 24%; right: -20px; top: 0; bottom: -64px;
+  background:
+    radial-gradient(40% 40% at 70% 30%, var(--glow-a), transparent 72%),
+    radial-gradient(40% 42% at 34% 68%, var(--glow-b), transparent 72%);
+}
+.hero-visual { border-radius: 24px; }
+@media (max-width: 960px) {
+  .hero-grid::after { left: -16px; right: -16px; top: auto; bottom: -40px; aspect-ratio: 5 / 4; }
+}
+@media (max-width: 560px) { .hero-visual { border-radius: 18px; } }
+
+/* ---------- Servicios: ilustraciones con paneles translúcidos ---------- */
+.shot {
+  background:
+    radial-gradient(70% 80% at 100% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(70% 80% at 0% 100%, var(--glow-b), transparent 70%),
+    var(--tint);
+  box-shadow: var(--glass-hi);
+}
+.shot .flow-svg .node { fill: var(--glass-strong); }
+
+/* ---------- Bandas con tinte: resplandor de fondo y tarjetas de vidrio ---------- */
+.band-tint, .thr {
+  background-image:
+    radial-gradient(34% 62% at 10% 34%, var(--glow-b), transparent 72%),
+    radial-gradient(36% 66% at 92% 78%, var(--glow-a), transparent 72%);
+  background-repeat: no-repeat;
+}
+.band-tint .pf-card { border-radius: 22px; }
+.band-tint .pf-thumb { background: color-mix(in srgb, var(--surface-2) 50%, transparent); border-bottom-color: var(--glass-edge); }
+.band-tint a.pf-card:hover { border-color: var(--glass-line); box-shadow: var(--glass-hi), 0 0 0 1px color-mix(in srgb, var(--focus) 55%, transparent), 0 28px 48px -24px rgba(10, 31, 68, .38); }
+.thr .thr-demo { border-radius: 22px; }
+
+/* ---------- Problemas: iconos como teclas de vidrio ---------- */
+.pc-ico { background: linear-gradient(180deg, var(--surface), var(--tint)); box-shadow: var(--glass-hi), 0 8px 16px -10px rgba(10, 31, 68, .28); }
+
+/* ---------- Investigación: paneles de vidrio sobre azul marino ---------- */
+.band-dark {
+  background-image:
+    radial-gradient(36% 64% at 90% 10%, var(--glow-ink-a), transparent 72%),
+    radial-gradient(40% 70% at 6% 96%, var(--glow-ink-b), transparent 72%);
+  background-repeat: no-repeat;
+}
+.facts { gap: 16px; border: 0; }
+.fact, .fact + .fact, .fact:last-child {
+  padding: 30px 28px 32px; border: 1px solid var(--glass-ink-line); border-radius: 22px;
+  background-color: var(--glass-ink); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-ink-hi), 0 24px 40px -28px rgba(0, 0, 0, .6);
+}
+.band-dark .btn-ghost, .contact-card .btn-ghost { background: var(--glass-ink); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-color: rgba(255, 255, 255, .24); }
+@media (max-width: 560px) { .fact, .fact + .fact, .fact:last-child { padding: 24px 22px 26px; border-radius: 18px; } }
+
+/* ---------- Contacto: resplandor dentro del panel y «qué pasa después» en vidrio ---------- */
+.contact-card, .contact-card.spot {
+  background-image:
+    radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(152, 235, 227, .10), transparent 50%),
+    radial-gradient(40% 70% at 100% 0%, var(--glow-ink-a), transparent 72%),
+    radial-gradient(44% 80% at 0% 100%, var(--glow-ink-b), transparent 72%);
+}
+.contact-card > div + div {
+  padding: 32px; border: 1px solid var(--glass-ink-line); border-radius: 20px;
+  background-color: var(--glass-ink); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-ink-hi);
+}
+@media (max-width: 900px) {
+  .contact-card > div + div { margin-top: 32px; padding: 24px 22px; border: 1px solid var(--glass-ink-line); }
+}
+
+/* Sin desenfoque disponible o con «reducir transparencia»: superficies casi opacas */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, :root[data-theme], :root:not([data-theme="light"]) { --glass-alpha: 94%; --glass-alpha-strong: 98%; --glass-alpha-bar: 96%; --glass-ink: rgba(255, 255, 255, .10); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme], :root:not([data-theme="light"]) { --glass-alpha: 94%; --glass-alpha-strong: 98%; --glass-alpha-bar: 96%; --glass-ink: rgba(255, 255, 255, .10); }
+}
+
+/* Letras PICO/PACO: borde claro para que la tecla azul marino no se pierda en tema oscuro */
+.pico-l { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .12); }
