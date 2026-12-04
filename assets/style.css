@@ -441,17 +441,32 @@ a.card.pf-card::after { top: auto; bottom: 28px; right: 28px; }
 .pf-cta { border-top: 1px solid var(--line); }
 .pf-teaser { border-top: 1px solid var(--line); }
 
-/* ---------- Problemas: tabla de tres columnas ---------- */
+/* ---------- Problemas: filas con icono, problema, flecha y respuesta ---------- */
 .pain { border-top: 1px solid var(--line-strong); }
-.pain-head, .problem-card { display: grid; grid-template-columns: 172px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 48px; }
+.pain-head, .problem-card { display: grid; grid-template-columns: 56px minmax(0, 1fr) 36px minmax(0, 1fr); column-gap: 28px; }
 .pain-head { padding: 14px 0; border-bottom: 1px solid var(--line); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.problem-card { padding: 26px 0 28px; border-bottom: 1px solid var(--line); align-items: baseline; }
-.problem-card .tag { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
+.problem-card { align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.pc-ico, .pc-arrow { display: grid; place-items: center; border: 1px solid var(--line); transition: background-color .3s, border-color .3s, color .3s, transform .4s var(--ease); }
+.pc-ico { width: 56px; height: 56px; border-radius: 16px; background: var(--tint); color: var(--accent); }
+.pc-arrow { width: 36px; height: 36px; border-radius: 50%; color: var(--accent-2); }
+.pc-ico svg, .pc-arrow svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pc-ico svg { width: 26px; height: 26px; }
+.pc-arrow svg { width: 16px; height: 16px; }
+.problem-card .tag { display: block; margin-bottom: 6px; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
 .problem-card h3 { margin: 0; font-size: 19px; line-height: 1.38; text-wrap: pretty; }
-.problem-card p { margin: 0; color: var(--muted); font-size: 16px; }
+.problem-card p { margin: 0; color: var(--muted); font-size: 16px; transition: color .3s; }
+@media (hover: hover) {
+  .problem-card:hover .pc-ico { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); transform: scale(1.06) rotate(-4deg); }
+  .problem-card:hover .pc-arrow { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); transform: translateX(6px); }
+  .problem-card:hover p { color: var(--text); }
+}
 @media (max-width: 860px) {
   .pain-head { display: none; }
-  .problem-card { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 22px 0 24px; }
+  .problem-card { grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; row-gap: 8px; align-items: start; padding: 22px 0 24px; }
+  .pc-ico { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 14px; }
+  .pc-ico svg { width: 23px; height: 23px; }
+  .pc-arrow { display: none; }
+  .pc-what, .problem-card p { grid-column: 2; }
   .problem-card p::before { content: "→ "; color: var(--accent-2); font-weight: 600; }
 }
 
