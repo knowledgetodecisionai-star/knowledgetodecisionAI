@@ -261,13 +261,23 @@ li { margin: 6px 0; }
    Portada
    ========================================================= */
 
-/* ---------- Hero: titular en una línea a todo el ancho ---------- */
+/* ---------- Hero: titular en una línea a todo el ancho (en dos líneas en celular) ----------
+   El tamaño sale de medir el texto con Inter 700: ancho ÷ tamaño de letra = 16,69 en español y 15,95 en inglés
+   (en celular, la línea más larga: 11,02 y 10,89). Si cambias el titular, vuelve a medirlo y ajusta los cqi. */
 .home-hero { position: relative; padding: 60px 0 0; }
 .hero-head { container-type: inline-size; }
 .hero-head .eyebrow { margin-bottom: 18px; }
 .home-hero h1 {
   margin: 0; max-width: none; white-space: nowrap; font-weight: 700; line-height: 1; letter-spacing: -.045em;
-  font-size: clamp(30px, 9vw, 116px); font-size: min(124px, 10.4cqi);
+  font-size: min(67px, calc((100vw - 60px) * .059)); font-size: min(76px, 5.9cqi);
+}
+html[lang="en"] .home-hero h1 { font-size: min(70px, calc((100vw - 60px) * .0617)); font-size: min(76px, 6.17cqi); }
+.home-hero h1 > span { display: inline; }
+/* En pantallas angostas, en una sola línea quedaría más chico que el texto normal: va en dos líneas */
+@media (max-width: 719px) {
+  .home-hero h1 { line-height: 1.08; font-size: calc((100vw - 60px) * .0894); font-size: min(64px, 8.94cqi); }
+  html[lang="en"] .home-hero h1 { font-size: calc((100vw - 60px) * .0904); font-size: min(64px, 9.04cqi); }
+  .home-hero h1 > span { display: block; }
 }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr); gap: 40px 64px; align-items: start;
@@ -777,6 +787,8 @@ a.card:hover::after { transform: translateX(4px); }
 .pico-row small { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .pico-row b { font-size: 14px; font-weight: 600; line-height: 1.35; }
 .pico-l { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font: 700 16px var(--font); color: #fff; }
+/* Cada parte de la pregunta lleva un ícono (personas, tratamiento o libro, balanza, diana) en vez de una letra */
+.pico-l svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pico-p { background: var(--navy-800); } .pico-i { background: var(--turquoise-600); } .pico-c { background: var(--amber-600); } .pico-o { background: var(--navy-500); }
 
 .query { display: block; font-size: 12.5px; padding: 10px 12px; margin-bottom: 14px; white-space: normal; line-height: 1.5; }

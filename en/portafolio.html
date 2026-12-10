@@ -6,9 +6,9 @@
   <title>Portfolio · knowledgetodecisionAI</title>
   <link rel="alternate" hreflang="es" href="../portafolio.html">
   <link rel="alternate" hreflang="en" href="portafolio.html">
-  <meta name="description" content="knowledgetodecisionAI case studies: an evidence synthesis engine and effect magnitude thresholds in health, and an evidence synthesis robot for education.">
+  <meta name="description" content="knowledgetodecisionAI case studies: AI-assisted scientific evidence review in health, criteria for when an effect matters, and an example of what works in education.">
   <meta name="theme-color" content="#0a1f44">
-  <meta property="og:title" content="knowledgetodecisionAI · From data to decision">
+  <meta property="og:title" content="knowledgetodecisionAI · From scientific evidence to decision">
   <meta property="og:description" content="Custom software, data creation and management, and AI consulting with measurable results.">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -54,9 +54,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Portfolio</span></nav>
       <p class="eyebrow">Portfolio</p>
-      <h1>From evidence to decision</h1>
-      <p class="lede">Three examples of how we carry evidence all the way to a decision: an engine that goes from the PICO question to the summary table, the method for judging whether an effect matters, and the same engine applied to questions in education.</p>
-      <div class="toc"><a href="#portafolio">Evidence synthesis engine</a><a href="#umbrales">Effect magnitude thresholds</a><a href="#educacion">Evidence synthesis in education</a></div>
+      <h1>Examples of our work</h1>
+      <p class="lede">Three examples of how we carry scientific evidence all the way to a decision: a system that goes from the question to the summary table, the criteria for judging whether an effect matters, and the same system applied to questions in education.</p>
+      <div class="toc"><a href="#portafolio">AI-assisted scientific evidence review</a><a href="#umbrales">When an effect matters</a><a href="#educacion">What works in education</a></div>
     </div>
   </div>
 
@@ -65,11 +65,11 @@
     <div class="wrap pf-grid">
       <div class="pf-intro">
         <div class="pf-sticky" data-reveal>
-          <p class="eyebrow">Portfolio · Featured case</p>
-          <h2>Evidence synthesis engine</h2>
-          <p class="pf-lede">From the question to the decision table. A system that finds studies, screens them, extracts the PICO information, runs the meta-analysis and produces the summary of findings table, with human review where it changes the outcome.</p>
-          <ul class="pf-results"><li><b>12,033</b><span>records screened in a real project, of which 3.3% turned out to be relevant</span></li><li><b>500 = 2,000</b><span>500 human labels spread across vote levels validate screening as well as 2,000 at random</span></li><li><b>6 steps</b><span>from question to decision, with every inclusion and exclusion traceable</span></li></ul>
-          <ul class="chips"><li>Literature search</li><li>LLM</li><li>Model ensemble</li><li>Meta-analysis</li><li>GRADE</li></ul>
+          <p class="eyebrow">Portfolio · Featured case in health</p>
+          <h2>AI-assisted scientific evidence review</h2>
+          <p class="pf-lede">From the question to the decision table. A system that finds studies, selects the relevant ones, extracts their key data, pools the results (meta-analysis) and produces the summary of findings table, with human review where it changes the outcome.</p>
+          <ul class="pf-results"><li><b>12,033</b><span>records reviewed in a real project, of which 3.3% turned out to be relevant</span></li><li><b>500 = 2,000</b><span>500 human labels spread across vote levels validate the selection as well as 2,000 at random</span></li><li><b>6 steps</b><span>from question to decision, with every inclusion and exclusion traceable</span></li></ul>
+          <ul class="chips"><li>Literature search</li><li>Language models</li><li>Model ensemble</li><li>Meta-analysis</li><li>GRADE</li></ul>
           <a class="btn btn-primary" href="index.html#contacto">I want something like this
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -79,9 +79,9 @@
           <span class="pl-num">1</span>
           <div class="pl-body">
             <p class="pl-kicker">Question</p>
-            <h3>Frame the PICO question</h3>
-            <p>We define with your team the question to answer. That structure drives the search, the inclusion criteria and the extraction.</p>
-            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p">P</span><div><small>Population</small><b>Adults with the condition of interest</b></div></div><div class="pico-row"><span class="pico-l pico-i">I</span><div><small>Intervention</small><b>Treatment A</b></div></div><div class="pico-row"><span class="pico-l pico-c">C</span><div><small>Comparator</small><b>Usual care or placebo</b></div></div><div class="pico-row"><span class="pico-l pico-o">O</span><div><small>Outcome</small><b>Hospitalization at 12 months</b></div></div></div></div>
+            <h3>Frame the question in four parts</h3>
+            <p>We define with your team the question to answer: who is studied, what is done, what it is compared with and which result matters. That structure drives the search, the inclusion criteria and the extraction.</p>
+            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.3 2.9-5.6 6-5.6s5.6 2.3 6 5.6"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 14.3c1.9.6 3.2 2.5 3.4 5.2"/></svg></span><div><small>Population</small><b>Adults with the condition of interest</b></div></div><div class="pico-row"><span class="pico-l pico-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5a4.95 4.95 0 0 1 7 7l-6 6a4.95 4.95 0 0 1-7-7z"/><path d="M7.5 7.5l7 7"/></svg></span><div><small>Intervention</small><b>Treatment A</b></div></div><div class="pico-row"><span class="pico-l pico-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v16M8 20h8M4.5 7h15"/><path d="M4.5 7 2 13a2.5 2.5 0 0 0 5 0z"/><path d="M19.5 7 17 13a2.5 2.5 0 0 0 5 0z"/></svg></span><div><small>Comparator</small><b>Usual care or placebo</b></div></div><div class="pico-row"><span class="pico-l pico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><small>Outcome</small><b>Hospitalization at 12 months</b></div></div></div></div>
           </div>
         </li>
         <li class="pl-step" data-reveal>
@@ -96,8 +96,8 @@
         <li class="pl-step" data-reveal>
           <span class="pl-num">3</span>
           <div class="pl-body">
-            <p class="pl-kicker">Screening</p>
-            <h3>Screen with a model ensemble</h3>
+            <p class="pl-kicker">Selection</p>
+            <h3>Select with several AI models</h3>
             <p>Several language models vote on whether each record meets the criteria. Unclear cases go to human review, and validation is spread across vote levels.</p>
             <div class="mock"><div class="mock-head"><span>Votes per record</span><span class="mock-tag">Sample data</span></div><div class="scr-row"><span class="scr-t">Randomized trial: treatment A vs. placebo</span><span class="votes" aria-label="5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="verdict v-in">Include</span></div><div class="scr-row"><span class="scr-t">Retrospective cohort with an active comparator</span><span class="votes" aria-label="3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="verdict v-rev">Human review</span></div><div class="scr-row"><span class="scr-t">Narrative review with no original data</span><span class="votes" aria-label="1/5"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="verdict v-out">Exclude</span></div><p class="mock-note">5 models vote on each record. Human review focuses where the votes disagree.</p></div>
           </div>
@@ -106,7 +106,7 @@
           <span class="pl-num">4</span>
           <div class="pl-body">
             <p class="pl-kicker">Extraction</p>
-            <h3>Extract PICO and results</h3>
+            <h3>Extract each study’s data</h3>
             <p>From each included study we extract the population, intervention, comparator, outcome and effect data, with a reference to the source page.</p>
             <div class="mock"><div class="mock-head"><span>Extraction table</span><span class="mock-tag">Sample data</span></div><table class="mini"><thead><tr><th>Study</th><th class="num">n</th><th>Design</th><th class="num">RR</th></tr></thead><tbody><tr><td data-label="Study">Study 1</td><td class="num" data-label="n">412</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.78</td></tr><tr><td data-label="Study">Study 2</td><td class="num" data-label="n">538</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.91</td></tr><tr><td data-label="Study">Study 3</td><td class="num" data-label="n">296</td><td data-label="Design">RCT</td><td class="num" data-label="RR">0.70</td></tr><tr><td data-label="Study">Study 4</td><td class="num" data-label="n">460</td><td data-label="Design">Multicenter RCT</td><td class="num" data-label="RR">0.88</td></tr></tbody></table></div>
           </div>
@@ -138,7 +138,7 @@
     <div class="wrap thr-grid">
       <div class="thr-text" data-reveal>
         <p class="eyebrow">Portfolio · Methodology</p>
-        <h2>Effect magnitude thresholds</h2>
+        <h2>When an effect matters</h2>
         <p class="pf-lede">An effect of “27 fewer per 1,000” does not mean the same for mortality as for a mild symptom. We develop thresholds that say, for each outcome, when an effect is trivial, small, moderate or large. That is how the summary table turns into a decision.</p>
         <ol class="next-steps thr-steps"><li><strong>Importance of each outcome</strong><span>With patients, clinicians and decision-makers we rate how important each outcome is, through surveys and prioritization exercises.</span></li><li><strong>Thresholds per outcome</strong><span>We translate that importance into absolute-effect thresholds per 1,000 people or, for continuous scales, into the minimal important difference.</span></li><li><strong>Panel validation</strong><span>We check consistency across outcomes and sensitivity to assumptions, and document every decision.</span></li><li><strong>Applying it to the decision</strong><span>Each effect in the summary table is classified, imprecision is judged by the thresholds the interval crosses, and it feeds the evidence-to-decision framework.</span></li></ol>
         <ul class="chips"><li>Health and clinical sciences</li><li>GRADE</li><li>Evidence to decision</li><li>Minimal important difference</li><li>Expert panels</li></ul>
@@ -176,10 +176,10 @@
       <div class="pf-intro">
         <div class="pf-sticky" data-reveal>
           <p class="eyebrow">Portfolio · Use case in education</p>
-          <h2>Evidence synthesis robot for education</h2>
-          <p class="pf-lede">The same engine, applied to questions of education policy and practice. It starts from a research question, runs the systematic search, extracts the studies and their outcomes, and analyzes the outcome variables to show what works, for whom and with how much certainty.</p>
-          <p class="paco-title">The question is framed in PACO format</p>
-          <ul class="paco"><li><span class="pico-l pico-p">P</span><div><b>Population</b><span>Who is studied: students, teachers or schools.</span></div></li><li><span class="pico-l pico-i">A</span><div><b>Action or intervention</b><span>What is done: a program, a practice or a policy.</span></div></li><li><span class="pico-l pico-c">C</span><div><b>Comparator</b><span>What it is compared with: usual teaching or another alternative.</span></div></li><li><span class="pico-l pico-o">O</span><div><b>Outcome</b><span>Which result matters: learning, attendance or retention.</span></div></li></ul>
+          <h2>What works in education</h2>
+          <p class="pf-lede">The same system, applied to questions of education policy and practice. It starts from a research question, runs the systematic search, extracts the studies and their outcomes, and analyzes the outcome variables to show what works, for whom and with how much certainty.</p>
+          <p class="paco-title">The question is built in four parts</p>
+          <ul class="paco"><li><span class="pico-l pico-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.3 2.9-5.6 6-5.6s5.6 2.3 6 5.6"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 14.3c1.9.6 3.2 2.5 3.4 5.2"/></svg></span><div><b>Population</b><span>Who is studied: students, teachers or schools.</span></div></li><li><span class="pico-l pico-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><div><b>Action or intervention</b><span>What is done: a program, a practice or a policy.</span></div></li><li><span class="pico-l pico-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v16M8 20h8M4.5 7h15"/><path d="M4.5 7 2 13a2.5 2.5 0 0 0 5 0z"/><path d="M19.5 7 17 13a2.5 2.5 0 0 0 5 0z"/></svg></span><div><b>Comparator</b><span>What it is compared with: usual teaching or another alternative.</span></div></li><li><span class="pico-l pico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><b>Outcome</b><span>Which result matters: learning, attendance or retention.</span></div></li></ul>
           <ul class="chips"><li>Education</li><li>Systematic search</li><li>Effect size</li><li>Moderator analysis</li><li>Education policy</li></ul>
           <a class="btn btn-primary" href="index.html#contacto">I want something like this for education
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -191,8 +191,8 @@
           <div class="pl-body">
             <p class="pl-kicker">Question</p>
             <h3>Frame the research question</h3>
-            <p>With the team, we define the question to be answered in PACO format. That structure guides the search, the inclusion criteria and the extraction.</p>
-            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p">P</span><div><small>Population</small><b>Students in grades 3 to 6 who are behind in reading</b></div></div><div class="pico-row"><span class="pico-l pico-i">A</span><div><small>Action</small><b>Small-group tutoring</b></div></div><div class="pico-row"><span class="pico-l pico-c">C</span><div><small>Comparator</small><b>Usual teaching</b></div></div><div class="pico-row"><span class="pico-l pico-o">O</span><div><small>Outcome</small><b>Reading comprehension at the end of the year</b></div></div></div></div>
+            <p>With the team, we define the question to be answered in four parts: who, what is done, what it is compared with and which result matters. That structure guides the search, the inclusion criteria and the extraction.</p>
+            <div class="mock"><div class="mock-head"><span>Structured question</span><span class="mock-tag">Sample data</span></div><div class="pico"><div class="pico-row"><span class="pico-l pico-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.3 2.9-5.6 6-5.6s5.6 2.3 6 5.6"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 14.3c1.9.6 3.2 2.5 3.4 5.2"/></svg></span><div><small>Population</small><b>Students in grades 3 to 6 who are behind in reading</b></div></div><div class="pico-row"><span class="pico-l pico-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><div><small>Action</small><b>Small-group tutoring</b></div></div><div class="pico-row"><span class="pico-l pico-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v16M8 20h8M4.5 7h15"/><path d="M4.5 7 2 13a2.5 2.5 0 0 0 5 0z"/><path d="M19.5 7 17 13a2.5 2.5 0 0 0 5 0z"/></svg></span><div><small>Comparator</small><b>Usual teaching</b></div></div><div class="pico-row"><span class="pico-l pico-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><small>Outcome</small><b>Reading comprehension at the end of the year</b></div></div></div></div>
           </div>
         </li>
         <li class="pl-step" data-reveal>
@@ -200,7 +200,7 @@
           <div class="pl-body">
             <p class="pl-kicker">Search</p>
             <h3>Search systematically</h3>
-            <p>The robot turns the question into search strategies, queries the education databases, removes duplicates and screens the records against the inclusion criteria.</p>
+            <p>The robot turns the question into search strategies, queries the education databases, removes duplicates and selects the records against the inclusion criteria.</p>
             <div class="mock"><div class="mock-head"><span>Search and selection</span><span class="mock-tag">Sample data</span></div><code class="query">(tutoring) AND ("reading comprehension") AND ("elementary school" OR "primary school")</code><p class="src-row"><span>Sources</span>ERIC · Scopus · SciELO · Web of Science</p><div class="funnel"><div class="f-row"><div class="f-bar" style="--w:100%"></div><span>Records identified</span><b>2,164</b></div><div class="f-row"><div class="f-bar" style="--w:80%"></div><span>After deduplication</span><b>1,731</b></div><div class="f-row"><div class="f-bar" style="--w:14%"></div><span>Full-text review</span><b>96</b></div><div class="f-row"><div class="f-bar" style="--w:6%"></div><span>Studies included</span><b>14</b></div></div></div>
           </div>
         </li>
@@ -255,7 +255,7 @@
           <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163a75"/><stop offset="1" stop-color="#14b0a6"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-f)"/><path d="M7.5 21.5 13 15l5 4 6.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 10.5h4v4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="21.5" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#fff"/><circle cx="18" cy="19" r="2.2" fill="#fff"/></svg>
           <span>knowledgetodecision<b>AI</b></span>
         </a>
-        <p>Custom software, data creation and management, and artificial intelligence consulting. From data to decision.</p>
+        <p>Custom software, data creation and management, and artificial intelligence consulting. From scientific evidence to decision.</p>
       </div>
       <div>
         <h4>Services</h4>
@@ -280,7 +280,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 knowledgetodecisionAI SpA</span>
-      <span>From data to decision</span>
+      <span>From scientific evidence to decision</span>
     </div>
   </div>
 </footer>

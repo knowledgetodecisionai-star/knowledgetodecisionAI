@@ -3,7 +3,7 @@
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
 - `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, problemas, método, investigación, principios, contacto)
-- `portafolio.html` — casos completos: motor de síntesis de evidencia en salud (`#portafolio`), umbrales de magnitud de efecto con simulador (`#umbrales`) y robot de síntesis de evidencia para educación con pregunta PACO (`#educacion`)
+- `portafolio.html` — tres ejemplos: revisión de evidencia científica con IA en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
 - `lab/` — informe de investigación «Robot macro-arquitectura»
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
@@ -29,7 +29,7 @@ La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--n
 ## Diseño
 - Una sola tipografía (Inter) y monoespaciada (JetBrains Mono) solo para etiquetas pequeñas y datos.
 - Fondo blanco, líneas finas y poco uso de tarjetas. Dos bandas de color separan bloques: `--tint` (especialidad) y `--ink` (investigación y contacto).
-- El titular de la portada va siempre en una línea: su tamaño se calcula según el ancho de la columna (`.hero-head` con `container-type`).
+- El titular de la portada («De la evidencia científica a la decisión») va en una línea desde 720 px de ancho; en pantallas más angostas va en dos líneas («De la evidencia científica / a la decisión»), porque en una sola quedaría más chico que el texto normal. Su tamaño se calcula según el ancho de la columna (`.hero-head` con `container-type`). Si cambias el titular, hay que volver a medirlo y ajustar los valores `cqi` en `assets/style.css` (el comentario junto a la regla explica cómo).
 - Efectos de mouse y scroll en `assets/main.js`; se desactivan con «reducir movimiento».
 - Vidrio (glass), al estilo de macOS: barra superior flotante, diagrama de portada, tarjetas del portafolio, cifras de investigación y panel de contacto son translúcidos y desenfocan lo que tienen detrás. Los estilos están al final de `assets/style.css` (bloque «Vidrio»): `--glass`, `--glass-bar`, `--glass-sheet` (menú del celular), y los resplandores `--glow-a` / `--glow-b` que van detrás.
 - Si el visitante tiene activado «Reducir transparencia» en su sistema (en Mac: Ajustes del Sistema → Accesibilidad → Pantalla), las superficies de vidrio se muestran casi opacas. Chrome respeta ese ajuste; otros navegadores pueden no hacerlo.
@@ -41,6 +41,9 @@ Cada servicio de la portada tiene un espacio para imagen: `<figure class="shot">
 2. En `index.html` y `en/index.html`, reemplaza el `<svg>…</svg>` que está dentro de `<figure class="shot">` por `<img src="assets/img/archivo.jpg" alt="Descripción de la imagen">` (en `en/` la ruta es `../assets/img/archivo.jpg`).
 
 La imagen se recorta sola para llenar el espacio.
+
+## Textos: siglas que no se usan
+No usar las siglas PICO ni PACO en textos, títulos ni imágenes: en Chile «pico» es un garabato y «paco» es como se le dice a Carabineros (y en Argentina, una droga). La pregunta se describe en cuatro partes con palabras: población (a quiénes), intervención o acción (qué se hace), comparador (contra qué) y desenlace (qué resultado importa). En las tarjetas, cada parte lleva un ícono en vez de una letra: personas, cápsula (o libro en educación), balanza y diana. Los nombres de clase del CSS (`.pico-l`, `.paco`) no se ven en el sitio y se mantienen.
 
 ## Datos de ejemplo
 Las tarjetas del portafolio marcadas con «Datos de ejemplo» muestran cifras ilustrativas, no resultados de un proyecto. Al reemplazarlas por datos reales, quita esa etiqueta. En celular, las tablas del portafolio (`.mini`) se muestran apiladas y usan el atributo `data-label` de cada celda como etiqueta: si agregas una fila, incluye ese atributo.
