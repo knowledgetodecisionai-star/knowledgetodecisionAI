@@ -3,7 +3,7 @@
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
 - `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, problemas, método, investigación, principios, contacto)
-- `portafolio.html` — tres ejemplos: revisión de evidencia científica con IA en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
+- `portafolio.html` — tres ejemplos: revisión sistemática de la evidencia científica en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
 - `lab/` — informe de investigación «Robot macro-arquitectura»
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
