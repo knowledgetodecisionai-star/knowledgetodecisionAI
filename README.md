@@ -2,7 +2,7 @@
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
-- `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, resumen de productos, problemas, método, investigación, principios, contacto)
+- `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, resumen de productos, problemas, método, investigación, quiénes somos (`#equipo`), principios, contacto)
 - `productos.html` — cuatro productos, cada uno con su ficha y botón «Solicitar una demo» (abre un correo con el asunto «Demo: nombre del producto»): robot de revisión sistemática (`#revision`), robot de evidencia en educación (`#educacion`), simulador de umbrales de efecto (`#umbrales`) y monitor de agentes de IA (`#agentes`). El estado de cada uno va en `.prod-status`: `ok` (Disponible) o `dev` (En desarrollo). Si agregas o cambias un producto, actualiza también el resumen de la portada (`#productos`) y la versión en inglés.
 - `portafolio.html` — tres ejemplos: revisión sistemática de la evidencia científica en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
 - `lab/` — informe «Investigación aplicada en IA», con un resumen en lenguaje simple arriba
@@ -57,3 +57,13 @@ Las tarjetas del portafolio marcadas con «Datos de ejemplo» muestran cifras il
 - La portada (`index.html` y `en/index.html`) incluye la ficha de la empresa para Google (bloque `application/ld+json`).
 - `sitemap.xml` lista las páginas públicas. Si agregas una página, agrégala ahí y en las etiquetas de su cabecera. Si cambia la dirección del sitio (por ejemplo, con un dominio propio), hay que reemplazar `https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/` en todas las páginas y en `sitemap.xml`.
 - `404.html` es la página que muestra GitHub Pages cuando una dirección no existe. Usa rutas absolutas (`/knowledgetodecisionAI/...`) porque puede aparecer en cualquier carpeta; si cambia la dirección del sitio, hay que ajustarlas.
+
+## Equipo (`#equipo` en la portada)
+
+- Miguel Contreras y Eduardo Quiñelen, socios fundadores, con enlace a su ORCID. La experiencia se describe sin nombrar instituciones públicas, a propósito.
+- Las fotos son iniciales por ahora. Para poner una foto, guárdala en `assets/img/` y reemplaza el `<span class="avatar">` por la etiqueta `<img>` que indica el comentario en `index.html` y `en/index.html`.
+- La ficha para Google de la portada (`application/ld+json`) incluye a ambos como fundadores con su ORCID.
+
+## Tipografías
+
+Inter y JetBrains Mono se sirven desde `assets/fonts/` (solo los caracteres latinos), declaradas al inicio de `assets/style.css`. El sitio no pide nada a Google Fonts.
