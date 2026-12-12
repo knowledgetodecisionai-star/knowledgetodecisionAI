@@ -5,7 +5,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 - `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, resumen de productos, problemas, método, investigación, principios, contacto)
 - `productos.html` — cuatro productos, cada uno con su ficha y botón «Solicitar una demo» (abre un correo con el asunto «Demo: nombre del producto»): robot de revisión sistemática (`#revision`), robot de evidencia en educación (`#educacion`), simulador de umbrales de efecto (`#umbrales`) y monitor de agentes de IA (`#agentes`). El estado de cada uno va en `.prod-status`: `ok` (Disponible) o `dev` (En desarrollo). Si agregas o cambias un producto, actualiza también el resumen de la portada (`#productos`) y la versión en inglés.
 - `portafolio.html` — tres ejemplos: revisión sistemática de la evidencia científica en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
-- `lab/` — informe de investigación «Robot macro-arquitectura»
+- `lab/` — informe «Investigación aplicada en IA», con un resumen en lenguaje simple arriba
 - `en/` — versión en inglés (misma estructura: `en/index.html`, `en/productos.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
 - `guia/` — guía de colores (paleta y tokens), sin enlace desde el sitio
@@ -49,3 +49,11 @@ No usar las siglas PICO ni PACO en textos, títulos ni imágenes: en Chile «pic
 
 ## Datos de ejemplo
 Las tarjetas del portafolio marcadas con «Datos de ejemplo» muestran cifras ilustrativas, no resultados de un proyecto. Al reemplazarlas por datos reales, quita esa etiqueta. En celular, las tablas del portafolio (`.mini`) se muestran apiladas y usan el atributo `data-label` de cada celda como etiqueta: si agregas una fila, incluye ese atributo.
+
+## Google y vista previa al compartir
+
+- Cada página tiene su dirección canónica, los enlaces entre español e inglés con la dirección completa (Google no acepta las relativas) y las etiquetas de vista previa (`og:` y `twitter:`).
+- Imágenes de vista previa: `assets/og-es.png` y `assets/og-en.png` (1200 × 630). Íconos: `assets/apple-touch-icon.png` (iPhone) y `assets/logo-512.png` (logo para Google).
+- La portada (`index.html` y `en/index.html`) incluye la ficha de la empresa para Google (bloque `application/ld+json`).
+- `sitemap.xml` lista las páginas públicas. Si agregas una página, agrégala ahí y en las etiquetas de su cabecera. Si cambia la dirección del sitio (por ejemplo, con un dominio propio), hay que reemplazar `https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/` en todas las páginas y en `sitemap.xml`.
+- `404.html` es la página que muestra GitHub Pages cuando una dirección no existe. Usa rutas absolutas (`/knowledgetodecisionAI/...`) porque puede aparecer en cualquier carpeta; si cambia la dirección del sitio, hay que ajustarlas.

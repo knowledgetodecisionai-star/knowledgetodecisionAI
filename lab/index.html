@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Investigación: Robot macro-arquitectura · knowledgetodecisionAI</title>
-  <link rel="alternate" hreflang="es" href="index.html">
-  <link rel="alternate" hreflang="en" href="../en/lab/index.html">
+  <title>Investigación aplicada en IA · knowledgetodecisionAI</title>
   <meta name="description" content="Dieciséis problemas abiertos de la IA formalizados y atacados con predicciones selladas antes de cada experimento.">
   <meta name="theme-color" content="#0a1f44">
+  <link rel="canonical" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <link rel="alternate" hreflang="es" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <link rel="alternate" hreflang="en" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/en/lab/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <meta property="og:site_name" content="knowledgetodecisionAI">
+  <meta property="og:title" content="Investigación aplicada en IA · knowledgetodecisionAI">
+  <meta property="og:description" content="Dieciséis problemas abiertos de la IA formalizados y atacados con predicciones selladas antes de cada experimento.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/assets/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="knowledgetodecisionAI: De la evidencia científica a la decisión">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -33,7 +48,7 @@
       <a class="nav-cta" href="../index.html#contacto">Contacto</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-btn lang-btn" href="../en/lab/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="icon-btn lang-btn" href="../en/lab/index.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
       <button class="icon-btn theme-btn" type="button" aria-label="Cambiar tema">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -49,7 +64,7 @@
   <div class="hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta"><a href="../index.html">Inicio</a><span aria-hidden="true">/</span><span>Investigación</span></nav>
-      <p class="eyebrow">Investigación · Robot macro-arquitectura · Estado al 22 de noviembre de 2026</p>
+      <p class="eyebrow">Investigación aplicada · Estado al 22 de noviembre de 2026</p>
       <h1>Qué se probó, qué se sostiene y qué puede servir</h1>
       <p class="lede">Dieciséis problemas abiertos de la IA formalizados y atacados con predicciones selladas antes de cada experimento.</p>
       <p class="byline">Eduardo Quiñelen y Miguel Contreras · knowledgetodecisionAI SpA</p>
@@ -65,6 +80,15 @@
   </div>
 
   <div class="wrap">
+    <div class="callout plain">
+      <p><strong>En simple: qué significa para tu organización.</strong></p>
+      <ul class="plain-list">
+        <li><b>Agentes de IA.</b> Si un agente falla, reintentar con el mismo modelo casi nunca resuelve el problema: acierta cerca de 13 % de las veces, contra 69 % en el primer intento. Por eso definimos de antemano cuándo escalar a un modelo más capaz o a una persona.</li>
+        <li><b>Revisión de estudios.</b> Para validar una selección automática bastan 500 revisiones humanas bien repartidas, en vez de 2.000 elegidas al azar: menos horas de revisión con la misma confianza.</li>
+        <li><b>Lo que no funcionó.</b> 6 de los 16 problemas dieron resultados negativos o indeterminados, y los publicamos con el mismo detalle que los aciertos. Así sabes qué no te vamos a vender.</li>
+      </ul>
+      <p>Lo que sigue es el informe técnico, pensado para especialistas en IA.</p>
+    </div>
     <div class="callout">
       <p><strong>En una frase.</strong> No resolvimos ningún gran problema de la IA. Tenemos cuatro resultados verificados en modelos chicos, simulaciones o un conjunto de datos público, y diez hallazgos propios de firmeza desigual: uno tiene borrador de artículo (superposición) y el de mayor valor práctico es el de agentes, con datos reales de terceros y réplica.</p>
       <p>Las últimas pruebas reforzaron lo de agentes y acotaron lo de jueces automáticos: tras un fracaso, reintentar con el mismo modelo acierta cerca de 13 % de las veces; y la calibración de un juez no reemplaza las etiquetas propias de cada tarea.</p>
@@ -104,7 +128,7 @@
         <button data-f="bad" aria-pressed="false">Negativos (6)</button>
         <button data-f="off" aria-pressed="false">Cerrados (5)</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla: Mapa de los 16 problemas">
         <table id="mapa-tabla">
           <thead><tr><th>ID</th><th>Problema</th><th>Veredicto</th><th>Escala de la prueba</th></tr></thead>
           <tbody>
@@ -147,10 +171,10 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163a75"/><stop offset="1" stop-color="#14b0a6"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-f)"/><path d="M7.5 21.5 13 15l5 4 6.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 10.5h4v4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="21.5" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#fff"/><circle cx="18" cy="19" r="2.2" fill="#fff"/></svg><span>knowledgetodecision<b>AI</b></span></a>
-        <p>Informe «Robot macro-arquitectura» · Eduardo Quiñelen y Miguel Contreras · noviembre de 2026. Todas las cifras provienen de los informes por problema del repositorio.</p>
+        <p>Informe «Investigación aplicada en IA» · Eduardo Quiñelen y Miguel Contreras · noviembre de 2026. Todas las cifras provienen de los informes por problema del repositorio.</p>
       </div>
       <div>
-        <h4>Informe</h4>
+        <h2>Informe</h2>
         <ul>
           <li><a href="index.html">Resumen y mapa</a></li>
           <li><a href="verificados.html">Verificados</a></li>
@@ -160,7 +184,7 @@
         </ul>
       </div>
       <div>
-        <h4>Empresa</h4>
+        <h2>Empresa</h2>
         <ul>
           <li><a href="../index.html#servicios">Servicios</a></li>
           <li><a href="../index.html#como-trabajamos">Cómo trabajamos</a></li>

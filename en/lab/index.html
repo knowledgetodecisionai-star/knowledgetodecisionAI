@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research: Robot macro-arquitectura · knowledgetodecisionAI</title>
-  <link rel="alternate" hreflang="es" href="../../lab/index.html">
-  <link rel="alternate" hreflang="en" href="index.html">
+  <title>Applied AI research · knowledgetodecisionAI</title>
   <meta name="description" content="Sixteen open problems in AI, formalized and tackled with predictions sealed before each experiment.">
   <meta name="theme-color" content="#0a1f44">
+  <link rel="canonical" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/en/lab/index.html">
+  <link rel="alternate" hreflang="es" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <link rel="alternate" hreflang="en" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/en/lab/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/lab/index.html">
+  <meta property="og:site_name" content="knowledgetodecisionAI">
+  <meta property="og:title" content="Applied AI research · knowledgetodecisionAI">
+  <meta property="og:description" content="Sixteen open problems in AI, formalized and tackled with predictions sealed before each experiment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/en/lab/index.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_CL">
+  <meta property="og:image" content="https://knowledgetodecisionai-star.github.io/knowledgetodecisionAI/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="knowledgetodecisionAI: From scientific evidence to decision">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -33,7 +48,7 @@
       <a class="nav-cta" href="../index.html#contacto">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-btn lang-btn" href="../../lab/index.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+      <a class="icon-btn lang-btn" href="../../lab/index.html" hreflang="es" lang="es" aria-label="ES, versión en español">ES</a>
       <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -49,7 +64,7 @@
   <div class="hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Research</span></nav>
-      <p class="eyebrow">Research · Robot macro-arquitectura · Status as of November 22, 2026</p>
+      <p class="eyebrow">Applied research · Status as of November 22, 2026</p>
       <h1>What was tested, what holds up, and what might be useful</h1>
       <p class="lede">Sixteen open problems in AI, formalized and tackled with predictions sealed before each experiment.</p>
       <p class="byline">Eduardo Quiñelen and Miguel Contreras · knowledgetodecisionAI SpA</p>
@@ -65,6 +80,15 @@
   </div>
 
   <div class="wrap">
+    <div class="callout plain">
+      <p><strong>In plain terms: what it means for your organization.</strong></p>
+      <ul class="plain-list">
+        <li><b>AI agents.</b> When an agent fails, retrying with the same model rarely fixes it: it succeeds about 13% of the time, vs. 69% on the first attempt. That’s why we define in advance when to escalate to a more capable model or to a person.</li>
+        <li><b>Study screening.</b> 500 well-distributed human reviews are enough to validate an automated screening, instead of 2,000 chosen at random: fewer review hours with the same confidence.</li>
+        <li><b>What didn’t work.</b> 6 of the 16 problems gave negative or inconclusive results, and we publish them in the same detail as the successes. That way you know what we won’t sell you.</li>
+      </ul>
+      <p>What follows is the technical report, written for AI specialists.</p>
+    </div>
     <div class="callout">
       <p><strong>In one sentence.</strong> We did not solve any major AI problem. We have four verified results in small models, simulations or a public dataset, and ten findings of our own of uneven strength: one has a draft paper (superposition), and the one with the greatest practical value is the agents finding, with real third-party data and a replication.</p>
       <p>The latest tests reinforced the agents result and narrowed the one on automatic judges: after a failure, retrying with the same model succeeds about 13% of the time; and calibrating a judge does not replace each task's own labels.</p>
@@ -104,7 +128,7 @@
         <button data-f="bad" aria-pressed="false">Negative (6)</button>
         <button data-f="off" aria-pressed="false">Closed (5)</button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Map of the 16 problems">
         <table id="mapa-tabla">
           <thead><tr><th>ID</th><th>Problem</th><th>Verdict</th><th>Test scale</th></tr></thead>
           <tbody>
@@ -147,10 +171,10 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163a75"/><stop offset="1" stop-color="#14b0a6"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-f)"/><path d="M7.5 21.5 13 15l5 4 6.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 10.5h4v4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="21.5" r="2.2" fill="#fff"/><circle cx="13" cy="15" r="2.2" fill="#fff"/><circle cx="18" cy="19" r="2.2" fill="#fff"/></svg><span>knowledgetodecision<b>AI</b></span></a>
-        <p>“Robot macro-arquitectura” report · Eduardo Quiñelen and Miguel Contreras · November 2026. All figures come from the per-problem reports in the repository.</p>
+        <p>“Applied AI research” report · Eduardo Quiñelen and Miguel Contreras · November 2026. All figures come from the per-problem reports in the repository.</p>
       </div>
       <div>
-        <h4>Report</h4>
+        <h2>Report</h2>
         <ul>
           <li><a href="index.html">Summary and map</a></li>
           <li><a href="verificados.html">Verified</a></li>
@@ -160,7 +184,7 @@
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="../index.html#servicios">Services</a></li>
           <li><a href="../index.html#como-trabajamos">How we work</a></li>
