@@ -2,10 +2,11 @@
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni build).
 
-- `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, problemas, método, investigación, principios, contacto)
+- `index.html` — portada de la empresa (servicios, especialidad en salud con resumen del portafolio, resumen de productos, problemas, método, investigación, principios, contacto)
+- `productos.html` — cuatro productos, cada uno con su ficha y botón «Solicitar una demo» (abre un correo con el asunto «Demo: nombre del producto»): robot de revisión sistemática (`#revision`), robot de evidencia en educación (`#educacion`), simulador de umbrales de efecto (`#umbrales`) y monitor de agentes de IA (`#agentes`). El estado de cada uno va en `.prod-status`: `ok` (Disponible) o `dev` (En desarrollo). Si agregas o cambias un producto, actualiza también el resumen de la portada (`#productos`) y la versión en inglés.
 - `portafolio.html` — tres ejemplos: revisión sistemática de la evidencia científica en salud (`#portafolio`), cuándo un efecto importa, con simulador (`#umbrales`), y qué funciona en educación (`#educacion`)
 - `lab/` — informe de investigación «Robot macro-arquitectura»
-- `en/` — versión en inglés (misma estructura: `en/index.html`, `en/lab/`)
+- `en/` — versión en inglés (misma estructura: `en/index.html`, `en/productos.html`, `en/lab/`)
 - `assets/` — estilos y script compartidos
 - `guia/` — guía de colores (paleta y tokens), sin enlace desde el sitio
 - `interno/` — páginas internas del informe; ignoradas por git, no se publican
@@ -30,6 +31,7 @@ La paleta está al inicio de `assets/style.css`: azul marino (`--navy-50` a `--n
 - Una sola tipografía (Inter) y monoespaciada (JetBrains Mono) solo para etiquetas pequeñas y datos.
 - Fondo blanco, líneas finas y poco uso de tarjetas. Dos bandas de color separan bloques: `--tint` (especialidad) y `--ink` (investigación y contacto).
 - El titular de la portada («De la evidencia científica a la decisión») va en una línea desde 720 px de ancho; en pantallas más angostas va en dos líneas («De la evidencia científica / a la decisión»), porque en una sola quedaría más chico que el texto normal. Su tamaño se calcula según el ancho de la columna (`.hero-head` con `container-type`). Si cambias el titular, hay que volver a medirlo y ajustar los valores `cqi` en `assets/style.css` (el comentario junto a la regla explica cómo).
+- El menú superior se convierte en botón de menú bajo 1180 px de ancho; con siete enlaces no cabe en una línea en pantallas más angostas. Si agregas otro enlace, revisa que siga cabiendo.
 - Efectos de mouse y scroll en `assets/main.js`; se desactivan con «reducir movimiento».
 - Vidrio (glass), al estilo de macOS: barra superior flotante, diagrama de portada, tarjetas del portafolio, cifras de investigación y panel de contacto son translúcidos y desenfocan lo que tienen detrás. Los estilos están al final de `assets/style.css` (bloque «Vidrio»): `--glass`, `--glass-bar`, `--glass-sheet` (menú del celular), y los resplandores `--glow-a` / `--glow-b` que van detrás.
 - Si el visitante tiene activado «Reducir transparencia» en su sistema (en Mac: Ajustes del Sistema → Accesibilidad → Pantalla), las superficies de vidrio se muestran casi opacas. Chrome respeta ese ajuste; otros navegadores pueden no hacerlo.
