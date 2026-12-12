@@ -209,7 +209,7 @@ li { margin: 6px 0; }
 .lang-btn { width: auto; padding: 0 12px; font: 600 12px var(--font); letter-spacing: .06em; text-decoration: none; }
 .lang-btn:hover { color: var(--text); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1080px) {
   .menu-btn { display: inline-grid; }
   .header-actions { margin-left: auto; }
   .nav {
@@ -1035,7 +1035,7 @@ a.card:hover::after { transform: translateX(4px); }
 .nav a { color: color-mix(in srgb, var(--text) 76%, transparent); }
 .icon-btn { border-color: var(--glass-edge); background: color-mix(in srgb, var(--glass-base) 34%, transparent); }
 .to-top { color: var(--text); background-color: var(--glass-strong); }
-@media (max-width: 1180px) {
+@media (max-width: 1080px) {
   .nav {
     top: calc(var(--header-h) + 2px); left: 12px; right: 12px; padding: 6px 20px 20px;
     background: var(--glass-sheet); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
@@ -1208,3 +1208,17 @@ h3.h4 { font: 500 12px/1.4 var(--mono); margin: 28px 0 10px; text-transform: upp
 .footer-mail a { color: var(--text); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .footer-mail a:hover { color: var(--accent-2); }
 .nw { white-space: nowrap; }
+
+/* ---------- Portada: bloques unidos ---------- */
+.block-title { margin: 44px 0 16px; font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
+#portafolio .block-title { margin-top: 48px; }
+.esp-ctas { margin-top: 28px; }
+.band-tint .prod-mini .card { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+.pledges { margin-top: 56px; padding-top: 4px; }
+.pledges ul { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 40px; }
+.pledges li { margin: 0; font-size: 15px; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line); }
+.pledges li b { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+@media (max-width: 900px) { .pledges ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pledges ul { grid-template-columns: minmax(0, 1fr); } }
+/* En celular el diagrama de portada no se alcanza a leer: se oculta */
+@media (max-width: 600px) { .hero-visual { display: none; } .hero-grid::after { display: none; } }
