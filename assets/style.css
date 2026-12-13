@@ -1222,3 +1222,17 @@ h3.h4 { font: 500 12px/1.4 var(--mono); margin: 28px 0 10px; text-transform: upp
 @media (max-width: 520px) { .pledges ul { grid-template-columns: minmax(0, 1fr); } }
 /* En celular el diagrama de portada no se alcanza a leer: se oculta */
 @media (max-width: 600px) { .hero-visual { display: none; } .hero-grid::after { display: none; } }
+
+/* ---------- Video (productos) ---------- */
+.video-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 40px; align-items: center; margin-bottom: 48px; }
+.video-copy h2 { margin: 8px 0 12px; }
+.video-copy p:not(.eyebrow) { color: var(--muted); margin: 0 0 18px; }
+.video-embed { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy-950); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(6, 20, 43, .55); }
+.video-embed img, .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.video-play { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 10px 14px; border-radius: 999px; background: var(--turquoise-700); color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .2s var(--ease), background-color .2s; }
+.video-play svg { width: 18px; height: 18px; fill: currentColor; }
+a.video-embed:hover .video-play { transform: scale(1.05); background: var(--turquoise-800); }
+.video-link svg { width: 20px; height: 20px; }
+.video-link:hover svg { transform: none; }
+.esp-ctas .video-link { align-self: center; }
+@media (max-width: 880px) { .video-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 36px; } .video-play { left: 12px; bottom: 12px; padding: 8px 14px 8px 11px; font-size: 14px; } }

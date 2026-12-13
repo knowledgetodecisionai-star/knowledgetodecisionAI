@@ -233,6 +233,25 @@
     update();
   }
 
+  // ----- Video de YouTube: se carga solo al apretar «play» (más rápido y sin cookies antes de tiempo) -----
+  document.querySelectorAll('a.video-embed[data-yt]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const box = document.createElement('div');
+      box.className = 'video-embed';
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = link.dataset.title || 'Video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      box.appendChild(frame);
+      link.replaceWith(box);
+      frame.focus();
+    });
+  });
+
   if (reduced) return;
 
   // ----- Foco de luz que sigue al cursor en las tarjetas -----
@@ -279,4 +298,5 @@
     });
     hero.addEventListener('pointerleave', () => { tiltX = tiltY = 0; queue(); });
   }
+
 })();

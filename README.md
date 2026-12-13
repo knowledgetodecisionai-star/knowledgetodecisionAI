@@ -49,6 +49,12 @@ No usar las siglas PICO ni PACO en textos, títulos ni imágenes: en Chile «pic
 ## Datos de ejemplo
 Las tarjetas del portafolio marcadas con «Datos de ejemplo» muestran cifras ilustrativas, no resultados de un proyecto. Al reemplazarlas por datos reales, quita esa etiqueta. En celular, las tablas del portafolio (`.mini`) se muestran apiladas y usan el atributo `data-label` de cada celda como etiqueta: si agregas una fila, incluye ese atributo.
 
+## Video
+
+El video del robot de revisión está en YouTube (`rJnkDMSoWVk`, canal de la empresa) y aparece arriba de las fichas en `productos.html#video`, con un enlace desde la portada. La página muestra primero una imagen local (`assets/video-robot.jpg`) y solo carga YouTube (versión sin cookies, `youtube-nocookie.com`) cuando la persona aprieta «Reproducir». Así la página sigue siendo rápida y no hay rastreo de YouTube antes de tiempo.
+
+Para cambiar el video, reemplaza el código `rJnkDMSoWVk` en `productos.html` y `en/productos.html` (en `href` y `data-yt`) y cambia la imagen de portada. Los archivos de video (`.mp4`, `.mov`) no se suben al repositorio (están en `.gitignore`): GitHub no acepta archivos de más de 100 MB.
+
 ## Google y vista previa al compartir
 
 - Cada página tiene su dirección canónica, los enlaces entre español e inglés con la dirección completa (Google no acepta las relativas) y las etiquetas de vista previa (`og:` y `twitter:`).

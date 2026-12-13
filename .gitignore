@@ -1,2 +1,5 @@
 interno/
 .DS_Store
+# Videos pesados: van en YouTube, no en el repositorio
+*.mp4
+*.mov
